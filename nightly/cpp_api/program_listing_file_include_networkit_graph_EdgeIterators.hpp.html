@@ -141,6 +141,8 @@
 <span class="cp">#ifndef NETWORKIT_GRAPH_EDGE_ITERATORS_HPP_</span>
 <span class="cp">#define NETWORKIT_GRAPH_EDGE_ITERATORS_HPP_</span>
 
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iterator&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;ranges&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/Globals.hpp&gt;</span>
@@ -235,13 +237,13 @@
 <span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IterEdgeWeightT</span><span class="p">;</span>
 
 <span class="w">    </span><span class="c1">// Reference to the value_type, required by STL.</span>
-<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">reference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&amp;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">reference</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value_type</span><span class="p">;</span>
 
 <span class="w">    </span><span class="c1">// Pointer to the value_type, required by STL.</span>
 <span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">pointer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
 
 <span class="w">    </span><span class="c1">// STL iterator category.</span>
-<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">iterator_category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">forward_iterator_tag</span><span class="p">;</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">iterator_category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">bidirectional_iterator_tag</span><span class="p">;</span>
 
 <span class="w">    </span><span class="c1">// Signed integer type of the result of subtracting two pointers,</span>
 <span class="w">    </span><span class="c1">// required by STL.</span>
@@ -272,25 +274,25 @@
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="n">EdgeWeightTIterator</span><span class="w"> </span><span class="k">operator</span><span class="o">++</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
 <span class="w">        </span><span class="o">++</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">EdgeWeightTIterator</span><span class="w"> </span><span class="k">operator</span><span class="o">--</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EdgeWeightTIterator</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">--</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">EdgeIteratorBase</span><span class="o">&lt;</span><span class="n">GraphType</span><span class="p">,</span><span class="w"> </span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="o">&gt;::</span><span class="n">prevEdge</span><span class="p">();</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="n">EdgeWeightTIterator</span><span class="w"> </span><span class="k">operator</span><span class="o">--</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
 <span class="w">        </span><span class="o">--</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">};</span>
 
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">GraphType</span><span class="p">,</span><span class="w"> </span><span class="n">GraphNode</span><span class="w"> </span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">GraphEdgeWeight</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">IterEdgeWeightT</span><span class="o">&gt;</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">EdgeWeightTRange</span><span class="w"> </span><span class="p">{</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EdgeWeightTRange</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">view_base</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GraphType</span><span class="w"> </span><span class="o">*</span><span class="n">G</span><span class="p">;</span>
 
@@ -315,6 +317,13 @@
 <span class="p">};</span>
 
 <span class="p">}</span><span class="w"> </span><span class="c1">// namespace NetworKit</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">ranges</span><span class="w"> </span><span class="p">{</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">GraphType</span><span class="p">,</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">GraphNode</span><span class="w"> </span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">GraphEdgeWeight</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="p">,</span>
+<span class="w">          </span><span class="k">class</span><span class="w"> </span><span class="nc">IterEdgeWeightT</span><span class="o">&gt;</span>
+<span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">enable_borrowed_range</span><span class="o">&lt;</span>
+<span class="w">    </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">EdgeWeightTRange</span><span class="o">&lt;</span><span class="n">GraphType</span><span class="p">,</span><span class="w"> </span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="p">,</span><span class="w"> </span><span class="n">IterEdgeWeightT</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace std::ranges</span>
 
 <span class="cp">#endif </span><span class="c1">// NETWORKIT_GRAPH_EDGE_ITERATORS_HPP_</span>
 </pre></div>

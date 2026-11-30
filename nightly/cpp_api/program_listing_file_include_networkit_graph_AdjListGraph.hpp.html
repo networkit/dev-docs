@@ -410,7 +410,7 @@
 <span class="w">        </span><span class="n">NeighborWeightIteratorBase</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">NodeT</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">EdgeWeightT</span><span class="o">&gt;&gt;</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">InEdges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
-<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">NeighborRange</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">NeighborRange</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">view_base</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">AdjListGraph</span><span class="w"> </span><span class="o">*</span><span class="n">G</span><span class="p">;</span>
 <span class="w">        </span><span class="n">NodeT</span><span class="w"> </span><span class="n">u</span><span class="p">{</span><span class="n">nullNodeId</span><span class="p">};</span>
 
@@ -436,7 +436,7 @@
 
 <span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">InNeighborRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NeighborRange</span><span class="o">&lt;</span><span class="nb">true</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">InEdges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
-<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">NeighborWeightRange</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">NeighborWeightRange</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">view_base</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">AdjListGraph</span><span class="w"> </span><span class="o">*</span><span class="n">G</span><span class="p">;</span>
 <span class="w">        </span><span class="n">NodeT</span><span class="w"> </span><span class="n">u</span><span class="p">{</span><span class="n">nullNodeId</span><span class="p">};</span>
