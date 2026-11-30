@@ -694,6 +694,23 @@
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit11DenseMatrix15LUDecompositionER11DenseMatrixRNSt6vectorI5indexEE">
+<span class="target" id="classNetworKit_1_1DenseMatrix_1abe0e6f61e50441ce72bf0887346c52b2"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LUDecomposition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">matrix</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">permutation</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrix15LUDecompositionER11DenseMatrixRNSt6vectorI5indexEE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Decomposes <em>matrix</em> in-place using partial pivoting, so that P * A = L * U. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>matrix</strong> – Square matrix to decompose. </p></li>
+<li><p><strong>permutation</strong> – Row permutation: row i of P * A is row permutation[i] of A. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if a zero pivot is encountered. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit11DenseMatrix7LUSolveERK11DenseMatrixRK6Vector">
 <span class="target" id="classNetworKit_1_1DenseMatrix_1a973b81a1119e10d8174888e7f655c5db"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LUSolve</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">LU</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrix7LUSolveERK11DenseMatrixRK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Computes the solution vector x to the system <em>LU</em> * x = <em>b</em> where <em>LU</em> is a matrix decomposed into L and U. </p>
@@ -706,6 +723,24 @@
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Solution vector x to the linear equation system LU * x = b. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit11DenseMatrix7LUSolveERK11DenseMatrixNSt4spanIK5indexEERK6Vector">
+<span class="target" id="classNetworKit_1_1DenseMatrix_1ae6cbc5404d85a77051192ce67277aac4"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LUSolve</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">LU</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">permutation</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrix7LUSolveERK11DenseMatrixNSt4spanIK5indexEERK6Vector" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Computes the solution to A * x = b using the pivoted decomposition P * A = L * U. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>LU</strong> – Matrix decomposed into lower L and upper U matrix. </p></li>
+<li><p><strong>permutation</strong> – Row permutation returned by the pivoted LUDecomposition. </p></li>
+<li><p><strong>b</strong> – Right-hand side. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Solution vector x to the linear equation system A * x = b. </p>
 </dd>
 </dl>
 </dd></dl>

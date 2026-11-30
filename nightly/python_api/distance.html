@@ -682,10 +682,10 @@ Computes all pairwise shortest-path distances in G.</p>
 <p>Dynamic Pruned Landmark Labeling algorithm based on the paper “Fully
 Dynamic 2-Hop Cover Labeling “ from D’Angelo et al., ACM JEA 2019. The
 algorithm computes distance labels by performing pruned breadth-first
-searches from each vertex. Distance labels can be updated efficiently
-after edge insertions.
+searches from each vertex. Distance labels can be updated after edge
+insertions and edge removals.
 Note: this algorithm only works for unweighted graphs and only supports
-edge insertions.</p>
+edge insertions and edge removals.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>G</strong> (<em>networkit.Graph</em>) – The input graph.</p>

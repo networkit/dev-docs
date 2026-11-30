@@ -173,13 +173,13 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit25DynPrunedLandmarkLabeling25DynPrunedLandmarkLabelingERK5Graph">
-<span class="target" id="classNetworKit_1_1DynPrunedLandmarkLabeling_1a9e9321628339720894a81815e95b3106"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DynPrunedLandmarkLabeling</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1ab458c2a0d4e58e554756d6b210cba99c.html#_CPPv4N9NetworKit5GraphE" title="NetworKit::Graph"><span class="n"><span class="pre">Graph</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">G</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit25DynPrunedLandmarkLabeling25DynPrunedLandmarkLabelingERK5Graph" title="Link to this definition">¶</a><br /></dt>
+<span class="target" id="classNetworKit_1_1DynPrunedLandmarkLabeling_1a9e9321628339720894a81815e95b3106"></span><span class="sig-name descname"><span class="n"><span class="pre">DynPrunedLandmarkLabeling</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1ab458c2a0d4e58e554756d6b210cba99c.html#_CPPv4N9NetworKit5GraphE" title="NetworKit::Graph"><span class="n"><span class="pre">Graph</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">G</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit25DynPrunedLandmarkLabeling25DynPrunedLandmarkLabelingERK5Graph" title="Link to this definition">¶</a><br /></dt>
 <dd><p><p>Dynamic Pruned Landmark Labeling algorithm based on the paper “Fully Dynamic 2-Hop Cover</p>
-<p>Labeling “ from D’Angelo et al., ACM JEA 2019. The algorithm computes distance labels by performing pruned breadth-first searches from each vertex. Distance labels can be updated efficiently after edge insertions.</p>
+<p>Labeling “ from D’Angelo et al., ACM JEA 2019. The algorithm computes distance labels by performing pruned breadth-first searches from each vertex. Distance labels can be updated efficiently after edge insertions and edge removals.</p>
 </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>this algorithm ignores edge weights and only supports edge insertions.</p>
+<p>this algorithm ignores edge weights and only supports edge insertions and removals.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -196,14 +196,14 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit25DynPrunedLandmarkLabeling6updateE10GraphEvent">
 <span class="target" id="classNetworKit_1_1DynPrunedLandmarkLabeling_1abadc59412225eee6a3384ee2ec8abda8"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">update</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="classNetworKit_1_1GraphEvent.html#_CPPv4N9NetworKit10GraphEventE" title="NetworKit::GraphEvent"><span class="n"><span class="pre">GraphEvent</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">e</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N9NetworKit25DynPrunedLandmarkLabeling6updateE10GraphEvent" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Updates the distance labels after an edge insertion on the graph. </p>
+<dd><p>Updates the distance labels after an edge insertion or an edge removal on the graph. The graph must already reflect the event and differ from the labels by this event only. </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>supports only edge insertions.</p>
+<p>supports only edge insertions and edge removals.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>e</strong> – The edge insertion. </p>
+<dd class="field-odd"><p><strong>e</strong> – The edge insertion or edge removal. </p>
 </dd>
 </dl>
 </dd></dl>
