@@ -532,6 +532,9 @@ the two explorations meet.</p>
 <li><p>networkit.distance.DiameterAlgo.ESTIMATED_SAMPLES</p></li>
 <li><p>networkit.distance.DiameterAlgo.ESTIMATED_PEDANTIC</p></li>
 </ul>
+<p>In directed graphs, the diameter is the largest finite distance, so it stays defined on graphs
+that are not strongly connected. For directed graphs, ESTIMATED_PEDANTIC returns an upper bound
+on the vertex diameter, and ESTIMATED_SAMPLES bounds it only if the graph is strongly connected.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
