@@ -98,14 +98,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-08)"
+	        data-docs-version-label="Nightly (2026-12-12)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-08)"
+	        data-docs-nightly-label="Nightly (2026-12-12)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-08)</option>
+	  <option value="nightly" selected>Nightly (2026-12-12)</option>
 	</select>
 </div>
 
@@ -173,6 +173,9 @@
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
+<span class="w">    </span><span class="c1">// Modularity of the current result on G, with resolution gamma.</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">resolutionModularity</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">flattenPartition</span><span class="p">();</span>
 
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">calculateVolumes</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Graph</span><span class="w"> </span><span class="o">&amp;</span><span class="n">graph</span><span class="p">);</span>
@@ -190,8 +193,6 @@
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">WORKING_SIZE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
 
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">gamma</span><span class="p">;</span><span class="w"> </span><span class="c1">// Resolution parameter</span>
-
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">changed</span><span class="p">;</span>
 
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">numberOfIterations</span><span class="p">;</span>
 

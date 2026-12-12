@@ -102,14 +102,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-08)"
+	        data-docs-version-label="Nightly (2026-12-12)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-08)"
+	        data-docs-nightly-label="Nightly (2026-12-12)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-08)</option>
+	  <option value="nightly" selected>Nightly (2026-12-12)</option>
 	</select>
 </div>
 
@@ -1393,7 +1393,7 @@ has the label that at least half of its neighbors have.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="networkit.community.ParallelLeiden">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.community.</span></span><span class="sig-name descname"><span class="pre">ParallelLeiden</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">G</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">randomize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.community.ParallelLeiden" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.community.</span></span><span class="sig-name descname"><span class="pre">ParallelLeiden</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">G</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">randomize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.community.ParallelLeiden" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#networkit.community.CommunityDetector" title="networkit.community.CommunityDetector"><code class="xref py py-class docutils literal notranslate"><span class="pre">CommunityDetector</span></code></a></p>
 <p>Parallel Leiden Algorithm.</p>
 <dl class="field-list simple">
@@ -1401,7 +1401,10 @@ has the label that at least half of its neighbors have.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>G</strong> (<em>networkit.Graph</em>) – A graph.</p></li>
 <li><p><strong>randomize</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to randomize the node order or not. Default: True</p></li>
-<li><p><strong>iterations</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum count of Leiden runs. Default: 3</p></li>
+<li><p><strong>iterations</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum number of Leiden iterations. The algorithm stops early if an iteration does not
+improve modularity (computed with resolution <code class="docutils literal notranslate"><span class="pre">gamma</span></code>). If negative, there is no upper
+limit and it iterates until modularity stops improving, similar to <code class="docutils literal notranslate"><span class="pre">n_iterations=-1</span></code> in
+leidenalg. Unlike igraph and leidenalg, a positive value is only an upper bound. Default: 3</p></li>
 <li><p><strong>gamma</strong> (<em>float</em><em>, </em><em>optional</em>) – Multi-resolution modularity parameter: 1.0 (standard modularity), 0.0 (one community), 2m (singleton communities). Default: 1.0</p></li>
 </ul>
 </dd>
