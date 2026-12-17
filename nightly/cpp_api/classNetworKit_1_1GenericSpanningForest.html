@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Class SpanningForest</title>
+    <title>Template Class GenericSpanningForest</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/bootstrap-sphinx.css?v=fa2d15c4" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -26,8 +26,8 @@
     <script src="../_static/language_data.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Class SparseAccumulator" href="classNetworKit_1_1SparseAccumulator.html" />
-    <link rel="prev" title="Class SpanningEdgeCentrality" href="classNetworKit_1_1SpanningEdgeCentrality.html" />
+    <link rel="next" title="Template Class GenericTopologicalSort" href="classNetworKit_1_1GenericTopologicalSort.html" />
+    <link rel="prev" title="Template Class GenericPrimMSF" href="classNetworKit_1_1GenericPrimMSF.html" />
 <meta charset='utf-8'>
 <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
 <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
@@ -148,8 +148,8 @@
       </div>
     <div class="col-md-9 content">
       
-  <section id="class-spanningforest">
-<span id="exhale-class-classnetworkit-1-1spanningforest"></span><h1>Class SpanningForest<a class="headerlink" href="#class-spanningforest" title="Link to this heading">¶</a></h1>
+  <section id="template-class-genericspanningforest">
+<span id="exhale-class-classnetworkit-1-1genericspanningforest"></span><h1>Template Class GenericSpanningForest<a class="headerlink" href="#template-class-genericspanningforest" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p>Defined in <a class="reference internal" href="file_include_networkit_graph_SpanningForest.hpp.html#file-include-networkit-graph-spanningforest-hpp"><span class="std std-ref">File SpanningForest.hpp</span></a></p></li>
 </ul>
@@ -164,8 +164,8 @@
 <section id="derived-types">
 <h3>Derived Types<a class="headerlink" href="#derived-types" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::GenericPrimMSF&lt;</span> <span class="pre">GraphT</span> <span class="pre">&gt;</span></code> (<a class="reference internal" href="classNetworKit_1_1GenericPrimMSF.html#exhale-class-classnetworkit-1-1genericprimmsf"><span class="std std-ref">Template Class GenericPrimMSF</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::KruskalMSF</span></code> (<a class="reference internal" href="classNetworKit_1_1KruskalMSF.html#exhale-class-classnetworkit-1-1kruskalmsf"><span class="std std-ref">Class KruskalMSF</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::PrimMSF</span></code> (<a class="reference internal" href="classNetworKit_1_1PrimMSF.html#exhale-class-classnetworkit-1-1primmsf"><span class="std std-ref">Class PrimMSF</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::RandomSpanningForest</span></code> (<a class="reference internal" href="classNetworKit_1_1RandomSpanningForest.html#exhale-class-classnetworkit-1-1randomspanningforest"><span class="std std-ref">Class RandomSpanningForest</span></a>)</p></li>
 </ul>
 </section>
@@ -173,26 +173,39 @@
 <section id="class-documentation">
 <h2>Class Documentation<a class="headerlink" href="#class-documentation" title="Link to this heading">¶</a></h2>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14SpanningForestE">
-<span class="target" id="classNetworKit_1_1SpanningForest"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SpanningForest</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">NetworKit</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="classNetworKit_1_1Algorithm.html#_CPPv4N9NetworKit9AlgorithmE" title="NetworKit::Algorithm"><span class="n"><span class="pre">Algorithm</span></span></a><a class="headerlink" href="#_CPPv4N9NetworKit14SpanningForestE" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9NetworKit21GenericSpanningForestE">
+<span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GraphT</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classNetworKit_1_1GenericSpanningForest"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GenericSpanningForest</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">NetworKit</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="classNetworKit_1_1Algorithm.html#_CPPv4N9NetworKit9AlgorithmE" title="NetworKit::Algorithm"><span class="n"><span class="pre">Algorithm</span></span></a><a class="headerlink" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Base class for spanning forest/tree algorithms. </p>
-<p>Subclassed by <a class="reference internal" href="classNetworKit_1_1KruskalMSF.html#classNetworKit_1_1KruskalMSF"><span class="std std-ref">NetworKit::KruskalMSF</span></a>, <a class="reference internal" href="classNetworKit_1_1PrimMSF.html#classNetworKit_1_1PrimMSF"><span class="std std-ref">NetworKit::PrimMSF</span></a>, <a class="reference internal" href="classNetworKit_1_1RandomSpanningForest.html#classNetworKit_1_1RandomSpanningForest"><span class="std std-ref">NetworKit::RandomSpanningForest</span></a></p>
+<p>Subclassed by <a class="reference internal" href="classNetworKit_1_1GenericPrimMSF.html#classNetworKit_1_1GenericPrimMSF"><span class="std std-ref">NetworKit::GenericPrimMSF&lt; GraphT &gt;</span></a>, <a class="reference internal" href="classNetworKit_1_1KruskalMSF.html#classNetworKit_1_1KruskalMSF"><span class="std std-ref">NetworKit::KruskalMSF</span></a>, <a class="reference internal" href="classNetworKit_1_1RandomSpanningForest.html#classNetworKit_1_1RandomSpanningForest"><span class="std std-ref">NetworKit::RandomSpanningForest</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest5NodeTE">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1afc5403402fa95bcacbbc68046c206496"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NodeT</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">NodeT</span></span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest5NodeTE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest11EdgeWeightTE">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1a2aa4f76a6a5f812be136988380f65283"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EdgeWeightT</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">EdgeWeightT</span></span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest11EdgeWeightTE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14SpanningForest14SpanningForestERK5Graph">
-<span class="target" id="classNetworKit_1_1SpanningForest_1a28107d223a3e935611eeb4e9706b9a8a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SpanningForest</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1ab458c2a0d4e58e554756d6b210cba99c.html#_CPPv4N9NetworKit5GraphE" title="NetworKit::Graph"><span class="n"><span class="pre">Graph</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">G</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit14SpanningForest14SpanningForestERK5Graph" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest21GenericSpanningForestERK6GraphT">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1a7f0c155254cea0d84038fc99896127d1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GenericSpanningForest</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">G</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest21GenericSpanningForestERK6GraphT" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14SpanningForest3runEv">
-<span class="target" id="classNetworKit_1_1SpanningForest_1a8fed924fa0740ff654f780cab49ae86a"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N9NetworKit14SpanningForest3runEv" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest3runEv">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1a5a46a990110762a4c4cf3804fe25ca0f"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest3runEv" title="Link to this definition">¶</a><br /></dt>
 <dd><p>The generic run method which calls runImpl() and takes care of setting hasRun to the appropriate value. </p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14SpanningForest9getForestEv">
-<span class="target" id="classNetworKit_1_1SpanningForest_1acb0097c64af1129caf1f76491c87814d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1ab458c2a0d4e58e554756d6b210cba99c.html#_CPPv4N9NetworKit5GraphE" title="NetworKit::Graph"><span class="n"><span class="pre">Graph</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">getForest</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit14SpanningForest9getForestEv" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest9getForestEv">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1a25ea19b074d87b376211cc73f37a2b84"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">getForest</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest9getForestEv" title="Link to this definition">¶</a><br /></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Forest computed by run method. Note: So far no explicit check if run method has been invoked before. </p>
@@ -204,13 +217,21 @@
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14SpanningForest1GE">
-<span class="target" id="classNetworKit_1_1SpanningForest_1a3a9ce84fc94c4e5512d4cf92f5bc3cd2"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1ab458c2a0d4e58e554756d6b210cba99c.html#_CPPv4N9NetworKit5GraphE" title="NetworKit::Graph"><span class="n"><span class="pre">Graph</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">G</span></span></span><a class="headerlink" href="#_CPPv4N9NetworKit14SpanningForest1GE" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest1GE">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1a61c40862ca2044ad30e9afbd6d02b6a6"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">G</span></span></span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest1GE" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14SpanningForest6forestE">
-<span class="target" id="classNetworKit_1_1SpanningForest_1aaa075075bd23c10cd7ea261b09ddb312"></span><a class="reference internal" href="typedef_namespaceNetworKit_1ab458c2a0d4e58e554756d6b210cba99c.html#_CPPv4N9NetworKit5GraphE" title="NetworKit::Graph"><span class="n"><span class="pre">Graph</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">forest</span></span></span><a class="headerlink" href="#_CPPv4N9NetworKit14SpanningForest6forestE" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest6forestE">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1a0db010d78b0d26f12eebc6fcb367eb04"></span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">forest</span></span></span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest6forestE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-static-functions">Protected Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit21GenericSpanningForest9copyNodesERK6GraphT">
+<span class="target" id="classNetworKit_1_1GenericSpanningForest_1ab4e58c0548cc4b32ee0e19393b69b54a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">copyNodes</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">G</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit21GenericSpanningForest9copyNodesERK6GraphT" title="Link to this definition">¶</a><br /></dt>
 <dd></dd></dl>
 
 </div>

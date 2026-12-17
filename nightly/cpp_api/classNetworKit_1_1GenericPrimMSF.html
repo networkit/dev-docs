@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Class PrimMSF</title>
+    <title>Template Class GenericPrimMSF</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/bootstrap-sphinx.css?v=fa2d15c4" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -26,8 +26,8 @@
     <script src="../_static/language_data.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Class PrunedLandmarkLabeling" href="classNetworKit_1_1PrunedLandmarkLabeling.html" />
-    <link rel="prev" title="Template Class PrefixJaccardScore" href="classNetworKit_1_1PrefixJaccardScore.html" />
+    <link rel="next" title="Template Class GenericSpanningForest" href="classNetworKit_1_1GenericSpanningForest.html" />
+    <link rel="prev" title="Template Class GenericPartition" href="classNetworKit_1_1GenericPartition.html" />
 <meta charset='utf-8'>
 <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
 <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
@@ -148,8 +148,8 @@
       </div>
     <div class="col-md-9 content">
       
-  <section id="class-primmsf">
-<span id="exhale-class-classnetworkit-1-1primmsf"></span><h1>Class PrimMSF<a class="headerlink" href="#class-primmsf" title="Link to this heading">¶</a></h1>
+  <section id="template-class-genericprimmsf">
+<span id="exhale-class-classnetworkit-1-1genericprimmsf"></span><h1>Template Class GenericPrimMSF<a class="headerlink" href="#template-class-genericprimmsf" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p>Defined in <a class="reference internal" href="file_include_networkit_graph_PrimMSF.hpp.html#file-include-networkit-graph-primmsf-hpp"><span class="std std-ref">File PrimMSF.hpp</span></a></p></li>
 </ul>
@@ -158,23 +158,34 @@
 <section id="base-type">
 <h3>Base Type<a class="headerlink" href="#base-type" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::SpanningForest</span></code> (<a class="reference internal" href="classNetworKit_1_1SpanningForest.html#exhale-class-classnetworkit-1-1spanningforest"><span class="std std-ref">Class SpanningForest</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::GenericSpanningForest&lt;</span> <span class="pre">GraphT</span> <span class="pre">&gt;</span></code> (<a class="reference internal" href="classNetworKit_1_1GenericSpanningForest.html#exhale-class-classnetworkit-1-1genericspanningforest"><span class="std std-ref">Template Class GenericSpanningForest</span></a>)</p></li>
 </ul>
 </section>
 </section>
 <section id="class-documentation">
 <h2>Class Documentation<a class="headerlink" href="#class-documentation" title="Link to this heading">¶</a></h2>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit7PrimMSFE">
-<span class="target" id="classNetworKit_1_1PrimMSF"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PrimMSF</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">NetworKit</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="classNetworKit_1_1SpanningForest.html#_CPPv4N9NetworKit14SpanningForestE" title="NetworKit::SpanningForest"><span class="n"><span class="pre">SpanningForest</span></span></a><a class="headerlink" href="#_CPPv4N9NetworKit7PrimMSFE" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Computes a Minimum Spanning Forest using Prim’s algorithm. </p>
-<p>For a given undirected graph, this algorithm grows a forest by greedily adding the smallest edge between visited and unvisited nodes. If the graph is connected, the result is a Minimum Spanning Tree (MST). Otherwise, it yields a forest of MSTs for each connected component. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9NetworKit14GenericPrimMSFE">
+<span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GraphT</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classNetworKit_1_1GenericPrimMSF"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GenericPrimMSF</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">NetworKit</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="classNetworKit_1_1GenericSpanningForest.html#_CPPv4I0EN9NetworKit21GenericSpanningForestE" title="NetworKit::GenericSpanningForest"><span class="n"><span class="pre">GenericSpanningForest</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN9NetworKit14GenericPrimMSFE" title="NetworKit::GenericPrimMSF::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I0EN9NetworKit14GenericPrimMSFE" title="Link to this definition">¶</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14GenericPrimMSF5NodeTE">
+<span class="target" id="classNetworKit_1_1GenericPrimMSF_1a55a21001b069d288551036c15bbb6a28"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NodeT</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit14GenericPrimMSFE" title="NetworKit::GenericPrimMSF::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">NodeT</span></span><a class="headerlink" href="#_CPPv4N9NetworKit14GenericPrimMSF5NodeTE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14GenericPrimMSF11EdgeWeightTE">
+<span class="target" id="classNetworKit_1_1GenericPrimMSF_1ab47255347b2022cea9823d12f57202d1"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EdgeWeightT</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit14GenericPrimMSFE" title="NetworKit::GenericPrimMSF::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">EdgeWeightT</span></span><a class="headerlink" href="#_CPPv4N9NetworKit14GenericPrimMSF11EdgeWeightTE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit7PrimMSF7PrimMSFERK5Graph">
-<span class="target" id="classNetworKit_1_1PrimMSF_1af14b54fe889bc756b52b809e3b8b625f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PrimMSF</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1ab458c2a0d4e58e554756d6b210cba99c.html#_CPPv4N9NetworKit5GraphE" title="NetworKit::Graph"><span class="n"><span class="pre">Graph</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">G</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit7PrimMSF7PrimMSFERK5Graph" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Initializes the <a class="reference internal" href="#classNetworKit_1_1PrimMSF"><span class="std std-ref">PrimMSF</span></a> algorithm for a given graph. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14GenericPrimMSF14GenericPrimMSFERK6GraphT">
+<span class="target" id="classNetworKit_1_1GenericPrimMSF_1a242184d3f19e476c829e8e76d29e77f1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GenericPrimMSF</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit14GenericPrimMSFE" title="NetworKit::GenericPrimMSF::GraphT"><span class="n"><span class="pre">GraphT</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">G</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit14GenericPrimMSF14GenericPrimMSFERK6GraphT" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Initializes the <a class="reference internal" href="classPrimMSF.html#classPrimMSF"><span class="std std-ref">PrimMSF</span></a> algorithm for a given graph. </p>
 <p>The input graph must be undirected. It may be either weighted or unweighted. In the case of an unweighted graph, each edge is treated as having unit weight.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -187,15 +198,15 @@
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit7PrimMSF3runEv">
-<span class="target" id="classNetworKit_1_1PrimMSF_1ac77b9b37e2d03c21b728af04c7a345ed"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N9NetworKit7PrimMSF3runEv" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14GenericPrimMSF3runEv">
+<span class="target" id="classNetworKit_1_1GenericPrimMSF_1a918052a48f5b3c87c05b9dbd7041a005"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N9NetworKit14GenericPrimMSF3runEv" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Runs Prim’s algorithm to compute the minimum spanning forest. </p>
 <p>For each connected component of the graph, constructs a minimum spanning tree and computes the total weight of the resulting forest. </p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK9NetworKit7PrimMSF14getTotalWeightEv">
-<span class="target" id="classNetworKit_1_1PrimMSF_1a4959417a8b047bff7079bbcd465e3585"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1aa228345b8a49a2ea1e954a59ee6ede66.html#_CPPv4N9NetworKit10edgeweightE" title="NetworKit::edgeweight"><span class="n"><span class="pre">edgeweight</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getTotalWeight</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit7PrimMSF14getTotalWeightEv" title="Link to this definition">¶</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4NK9NetworKit14GenericPrimMSF14getTotalWeightEv">
+<span class="target" id="classNetworKit_1_1GenericPrimMSF_1ad7dc7bd769aa9c0e2eec8d630bbeca60"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="typedef_namespaceNetworKit_1aa228345b8a49a2ea1e954a59ee6ede66.html#_CPPv4N9NetworKit10edgeweightE" title="NetworKit::edgeweight"><span class="n"><span class="pre">edgeweight</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getTotalWeight</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit14GenericPrimMSF14getTotalWeightEv" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Returns the total weight of the minimum spanning forest. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
