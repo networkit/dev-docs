@@ -161,9 +161,10 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::Algorithm</span></code> (<a class="reference internal" href="classNetworKit_1_1Algorithm.html#exhale-class-classnetworkit-1-1algorithm"><span class="std std-ref">Class Algorithm</span></a>)</p></li>
 </ul>
 </section>
-<section id="derived-type">
-<h3>Derived Type<a class="headerlink" href="#derived-type" title="Link to this heading">¶</a></h3>
+<section id="derived-types">
+<h3>Derived Types<a class="headerlink" href="#derived-types" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::RI</span></code> (<a class="reference internal" href="classNetworKit_1_1RI.html#exhale-class-classnetworkit-1-1ri"><span class="std std-ref">Class RI</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">NetworKit::VF2</span></code> (<a class="reference internal" href="classNetworKit_1_1VF2.html#exhale-class-classnetworkit-1-1vf2"><span class="std std-ref">Class VF2</span></a>)</p></li>
 </ul>
 </section>
@@ -175,8 +176,9 @@
 <span class="target" id="classNetworKit_1_1SubgraphIsomorphism"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SubgraphIsomorphism</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">NetworKit</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="classNetworKit_1_1Algorithm.html#_CPPv4N9NetworKit9AlgorithmE" title="NetworKit::Algorithm"><span class="n"><span class="pre">Algorithm</span></span></a><a class="headerlink" href="#_CPPv4N9NetworKit19SubgraphIsomorphismE" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Abstract base class for subgraph isomorphism algorithms.</p>
 <p>The algorithms find every match of a small pattern graph in a large target graph. A match maps the pattern nodes injectively to target nodes and every pattern edge to a target edge. Under <a class="reference internal" href="#classNetworKit_1_1SubgraphIsomorphism_1aec2192f080ad64f622b3bd1840062006ad245980e44246bef887bbef12f684023"><span class="std std-ref">Semantics::INDUCED</span></a>, the default, it also maps every pattern non-edge to a target non-edge. The search finds an occurrence once per automorphism of the pattern, so a triangle occurs six times.</p>
+<p><a class="reference internal" href="classNetworKit_1_1VF2.html#classNetworKit_1_1VF2"><span class="std std-ref">VF2</span></a> is the reference implementation, and <a class="reference internal" href="classNetworKit_1_1RI.html#classNetworKit_1_1RI"><span class="std std-ref">RI</span></a> is usually faster on sparse targets.</p>
 <p>Pattern and target must both be directed or both be undirected, and the pattern must not contain self-loops. The search ignores edge weights and target self-loops, and it collapses parallel edges. The algorithm holds both graphs by reference, so they must outlive it. Since the graphs may change after construction, <a class="reference internal" href="#classNetworKit_1_1SubgraphIsomorphism_1a2b43214bf8f9f7003dd87640715f1b1a"><span class="std std-ref">run()</span></a> validates them and the labels each time. </p>
-<p>Subclassed by <a class="reference internal" href="classNetworKit_1_1VF2.html#classNetworKit_1_1VF2"><span class="std std-ref">NetworKit::VF2</span></a></p>
+<p>Subclassed by <a class="reference internal" href="classNetworKit_1_1RI.html#classNetworKit_1_1RI"><span class="std std-ref">NetworKit::RI</span></a>, <a class="reference internal" href="classNetworKit_1_1VF2.html#classNetworKit_1_1VF2"><span class="std std-ref">NetworKit::VF2</span></a></p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
 <dl class="cpp enum-class">
