@@ -404,7 +404,8 @@ input graph and a corresponding subset of nodes.</p>
 <dd class="field-odd"><p><strong>G</strong> (<em>networkit.Graph</em>) – The input graph.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The maximum weighted out-degree of the graph.</p>
+<dd class="field-even"><p>The maximum weighted out-degree of the graph, or 0 if the graph has no nodes.
+The result is negative if all weighted out-degrees are negative.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -421,7 +422,8 @@ input graph and a corresponding subset of nodes.</p>
 <dd class="field-odd"><p><strong>G</strong> (<em>networkit.Graph</em>) – The input graph.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The maximum weighted in-degree of the graph.</p>
+<dd class="field-even"><p>The maximum weighted in-degree of the graph, or 0 if the graph has no nodes.
+The result is negative if all weighted in-degrees are negative.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
