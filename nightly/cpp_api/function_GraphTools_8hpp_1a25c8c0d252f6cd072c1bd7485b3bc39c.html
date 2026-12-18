@@ -100,14 +100,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-17)"
+	        data-docs-version-label="Nightly (2026-12-18)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-17)"
+	        data-docs-nightly-label="Nightly (2026-12-18)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-17)</option>
+	  <option value="nightly" selected>Nightly (2026-12-18)</option>
 	</select>
 </div>
 
@@ -171,7 +171,7 @@
 <li><p><strong>G</strong> – The input graph. </p></li>
 <li><p><strong>nodes</strong> – Nodes of the induced subgraph. </p></li>
 <li><p><strong>includeOutNeighbors</strong> – If set to true, all out-neighbors will also be included. </p></li>
-<li><p><strong>includeInNeighbors</strong> – If set to true, all in-neighbors will also be included (relevant only for directed graphs).</p></li>
+<li><p><strong>includeInNeighbors</strong> – If set to true, all in-neighbors will also be included (equivalent to including out-neighbors for undirected graphs).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
