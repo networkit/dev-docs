@@ -280,10 +280,11 @@ the area under the most recently calculated curve will be returned.</p>
 <dt class="sig sig-object py" id="networkit.linkprediction.EvaluationMetric.getCurve">
 <span class="sig-name descname"><span class="pre">getCurve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">predictions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numThresholds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.linkprediction.EvaluationMetric.getCurve" title="Link to this definition">¶</a></dt>
 <dd><p>Returns a pair of X- and Y-lists describing the evaluation curve generated from the given predictions.</p>
-<p>The latest y-value will be used as a tie-breaker in case there are multiple y-values for one x-value.
-Note that the given number of thresholds is an upper bound for the number of points returned.
-This is due to the fact that multiple y-values can map to one x-value in which case the tie-breaking
-behaviour described above will intervene.</p>
+<p>Thresholds are only placed between predictions with different scores, and all points are kept,
+so several points can share an x-value (e.g. on a vertical segment of a ROC curve). Points are
+returned sorted by x-value, keeping the threshold order for equal x-values.
+Note that the given number of thresholds is an upper bound for the number of points returned,
+since thresholds that fall into a block of tied scores coincide.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

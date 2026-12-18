@@ -568,7 +568,10 @@
 <span class="w">                            </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// the edge already exists as an out edge</span>
 <span class="w">                        </span><span class="n">alreadyPresent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                            </span><span class="o">++</span><span class="n">edgeSurplus</span><span class="p">;</span>
+<span class="w">                            </span><span class="c1">// Both endpoints merge weights, but the pair removes just one edge.</span>
+<span class="w">                            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="o">++</span><span class="n">edgeSurplus</span><span class="p">;</span>
+<span class="w">                            </span><span class="p">}</span>
 <span class="w">                            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">weighted</span><span class="p">)</span><span class="w"> </span><span class="c1">// we need combine those edges weights when making it a</span>
 <span class="w">                                          </span><span class="c1">// single edge</span>
 <span class="w">                                </span><span class="n">outEdgeWeights</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
