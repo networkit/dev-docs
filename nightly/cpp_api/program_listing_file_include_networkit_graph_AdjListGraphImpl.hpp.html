@@ -98,14 +98,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-18)"
+	        data-docs-version-label="Nightly (2026-12-19)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-18)"
+	        data-docs-nightly-label="Nightly (2026-12-19)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-18)</option>
+	  <option value="nightly" selected>Nightly (2026-12-19)</option>
 	</select>
 </div>
 
@@ -999,7 +999,7 @@
 <span class="w">                                                        </span><span class="kt">bool</span><span class="w"> </span><span class="n">countSelfLoopsTwice</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">weighted</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">EdgeWeightT</span><span class="w"> </span><span class="n">sum</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">sumWeights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="n">NodeT</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">sumWeights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">NodeT</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">edgeid</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">countSelfLoopsTwice</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="p">{</span><span class="mi">2</span><span class="p">}</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
 <span class="w">        </span><span class="p">};</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">inDegree</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1586,7 +1586,7 @@
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">GraphNode</span><span class="w"> </span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">GraphEdgeWeight</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="o">&gt;</span>
 <span class="n">EdgeWeightT</span><span class="w"> </span><span class="n">AdjListGraph</span><span class="o">&lt;</span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="o">&gt;::</span><span class="n">totalEdgeWeight</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">weighted</span><span class="p">)</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">parallelSumForEdges</span><span class="p">([](</span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="w"> </span><span class="n">ew</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ew</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">parallelSumForEdges</span><span class="p">([](</span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">EdgeWeightT</span><span class="w"> </span><span class="n">ew</span><span class="p">,</span><span class="w"> </span><span class="n">edgeid</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ew</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">numberOfEdges</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">defaultEdgeWeightT</span><span class="p">;</span>
 <span class="p">}</span>
 
