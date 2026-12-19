@@ -2284,7 +2284,8 @@ However, for most networks the empirical running time is <span class="math notra
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>G</strong> (<em>networkit.Graph</em>) – An unweighted graph.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – Number of nodes with highest closeness that have to be found.
-For example, if k = 10, the top 10 nodes with highest closeness will be computed.</p></li>
+For example, if k = 10, the top 10 nodes with highest closeness will be computed.
+Must be in [1, n], where n is the number of nodes; otherwise a RuntimeError is raised.</p></li>
 <li><p><strong>first_heu</strong> (<em>bool</em><em>, </em><em>optional</em>) – If true, the neighborhood-based lower bound is computed and nodes are sorted according to it.
 If false, nodes are simply sorted by degree. Default: True</p></li>
 <li><p><strong>sec_heu</strong> (<em>bool</em><em>, </em><em>optional</em>) – If true, the BFSbound is re-computed at each iteration. If false, BFScut is used. Default: True</p></li>
