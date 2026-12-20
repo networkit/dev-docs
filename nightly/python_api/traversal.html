@@ -244,6 +244,24 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="networkit.traversal.Traversal.DijkstraEdgesFrom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DijkstraEdgesFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.traversal.Traversal.DijkstraEdgesFrom" title="Link to this definition">¶</a></dt>
+<dd><p>Iterate over the edges of a shortest-path tree with Dijkstra starting from the given node.
+An edge is passed when its target node is settled, so the targets come in order of
+non-decreasing distance from the start node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>graph</strong> (<em>networkit.Graph</em>) – The input graph. Its edge weights must not be negative.</p></li>
+<li><p><strong>start</strong> (<em>int</em>) – The node from where Dijkstra will start.</p></li>
+<li><p><strong>callback</strong> (<em>function</em>) – Takes four input parameters: (u, v, edgeweight, edgeid), where u precedes v on a
+shortest path from the start node.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="networkit.traversal.Traversal.DijkstraFrom">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DijkstraFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.traversal.Traversal.DijkstraFrom" title="Link to this definition">¶</a></dt>
 <dd><p>Iterate over nodes with Dijkstra search order starting from the given node(s).</p>
@@ -253,6 +271,25 @@
 <li><p><strong>graph</strong> (<em>networkit.Graph</em>) – The input graph.</p></li>
 <li><p><strong>start</strong> (<em>int</em><em> or </em><em>list</em><em>(</em><em>int</em><em>)</em>) – Single node or list of nodes from where Dijkstra will start.</p></li>
 <li><p><strong>callback</strong> (<em>function</em>) – Takes either one (node) or two (node, distance) input parameters.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="networkit.traversal.Traversal.ShortestPathTreeFrom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ShortestPathTreeFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.traversal.Traversal.ShortestPathTreeFrom" title="Link to this definition">¶</a></dt>
+<dd><p>Iterate over the edges of a shortest-path tree starting from the given node: with
+breadth-first search if the graph is unweighted, where every edge has length one, and with
+Dijkstra otherwise. In both cases the targets of the edges come in order of non-decreasing
+distance from the start node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>graph</strong> (<em>networkit.Graph</em>) – The input graph. Its edge weights must not be negative.</p></li>
+<li><p><strong>start</strong> (<em>int</em>) – The root of the tree.</p></li>
+<li><p><strong>callback</strong> (<em>function</em>) – Takes four input parameters: (u, v, edgeweight, edgeid), where u precedes v on a
+shortest path from the start node.</p></li>
 </ul>
 </dd>
 </dl>
