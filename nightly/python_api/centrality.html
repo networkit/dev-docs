@@ -1678,7 +1678,8 @@ into an interval of [0,1]. Normalization only for unweighted graphs. Default: Tr
 <dt class="sig sig-object py" id="networkit.centrality.KPathCentrality">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.centrality.</span></span><span class="sig-name descname"><span class="pre">KPathCentrality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">G</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.centrality.KPathCentrality" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#networkit.centrality.Centrality" title="networkit.centrality.Centrality"><code class="xref py py-class docutils literal notranslate"><span class="pre">Centrality</span></code></a></p>
-<p>Constructs the K-Path Centrality class for the given Graph <cite>G</cite>.</p>
+<p>Constructs the K-Path Centrality class for the given Graph <cite>G</cite>.
+Edge weights must be positive; otherwise, a ValueError is raised.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
