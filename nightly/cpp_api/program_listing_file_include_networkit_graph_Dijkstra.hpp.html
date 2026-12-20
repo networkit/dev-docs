@@ -137,13 +137,12 @@
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;array&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdexcept&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/Globals.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/graph/GraphConcepts.hpp&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/graph/TraversalImpl.hpp&gt;</span>
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;tlx/container/d_ary_addressable_int_heap.hpp&gt;</span>
@@ -216,10 +215,7 @@
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Impl</span><span class="o">::</span><span class="n">isValidNode</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">))</span>
 <span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s">"Error: source node not in the graph."</span><span class="p">);</span>
 
-<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">DistanceT</span><span class="w"> </span><span class="o">=</span>
-<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">conditional_t</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">is_floating_point_v</span><span class="o">&lt;</span><span class="n">EdgeWeightT</span><span class="o">&gt;</span><span class="p">,</span>
-<span class="w">                           </span><span class="n">std</span><span class="o">::</span><span class="n">common_type_t</span><span class="o">&lt;</span><span class="n">EdgeWeightT</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="p">,</span>
-<span class="w">                           </span><span class="n">std</span><span class="o">::</span><span class="n">conditional_t</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">is_signed_v</span><span class="o">&lt;</span><span class="n">EdgeWeightT</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">int64_t</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">DistanceT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WeightSumT</span><span class="o">&lt;</span><span class="n">EdgeWeightT</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// The edge over which a node currently has its shortest distance.</span>
 <span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">TreeEdge</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">NodeT</span><span class="w"> </span><span class="n">parent</span><span class="p">;</span>
