@@ -100,14 +100,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-19)"
+	        data-docs-version-label="Nightly (2026-12-20)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-19)"
+	        data-docs-nightly-label="Nightly (2026-12-20)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-19)</option>
+	  <option value="nightly" selected>Nightly (2026-12-20)</option>
 	</select>
 </div>
 
@@ -1294,7 +1294,9 @@ R-MAT: A Recursive Model for Graph Mining. SDM 2004: 442-446.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>scale</strong> (<em>int</em>) – Number of nodes = 2^scale</p></li>
-<li><p><strong>edgeFactor</strong> (<em>int</em>) – Number of edges = number of nodes * edgeFactor</p></li>
+<li><p><strong>edgeFactor</strong> (<em>int</em>) – Number of edges = number of nodes * edgeFactor. Unweighted generation raises
+RuntimeError if edgeFactor exceeds (n’ - 1) / 2, or (n’ + 1) / 2 when
+self-loops are kept, where n’ = 2^scale - reduceNodes.</p></li>
 <li><p><strong>a</strong> (<em>float</em>) – Probability for quadrant upper left</p></li>
 <li><p><strong>b</strong> (<em>float</em>) – Probability for quadrant upper right</p></li>
 <li><p><strong>c</strong> (<em>float</em>) – Probability for quadrant lower left</p></li>

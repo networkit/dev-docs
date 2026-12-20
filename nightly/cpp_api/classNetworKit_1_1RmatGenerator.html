@@ -100,14 +100,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-19)"
+	        data-docs-version-label="Nightly (2026-12-20)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-19)"
+	        data-docs-nightly-label="Nightly (2026-12-20)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-19)</option>
+	  <option value="nightly" selected>Nightly (2026-12-20)</option>
 	</select>
 </div>
 
@@ -177,7 +177,7 @@
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>scale</strong> – <strong>[in]</strong> Number of nodes = 2^scale </p></li>
-<li><p><strong>edgeFactor</strong> – <strong>[in]</strong> Number of edges = number of nodes * edgeFactor </p></li>
+<li><p><strong>edgeFactor</strong> – <strong>[in]</strong> Number of edges = number of nodes * edgeFactor. Unweighted generation throws std::runtime_error if edgeFactor exceeds (n’ - 1) / 2, or (n’ + 1) / 2 when self-loops are kept, where n’ = 2^scale - reduceNodes. </p></li>
 <li><p><strong>a</strong> – <strong>[in]</strong> Probability for quadrant upper left </p></li>
 <li><p><strong>b</strong> – <strong>[in]</strong> Probability for quadrant upper right </p></li>
 <li><p><strong>c</strong> – <strong>[in]</strong> Probability for quadrant lower left </p></li>
