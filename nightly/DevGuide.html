@@ -125,6 +125,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#style-guide">Style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#input-and-results">Input and results</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#report-bugs">Report bugs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#tags">Tags</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#using-networkit">Using NetworKit</a><ul>
@@ -141,7 +142,10 @@
 <li class="toctree-l3"><a class="reference internal" href="#algorithm-interface-and-class-hierarchy">Algorithm interface and class hierarchy</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#exposing-c-code-to-python">Exposing C++ Code to Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#exposing-c-code-to-python">Exposing C++ Code to Python</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#adding-new-c-modules-to-python">Adding new C++ Modules to Python</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#make-algorithms-interruptable-with-ctrl-c-sigint">Make algorithms interruptable with CTRL+C/SIGINT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#contact">Contact</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#building-the-documentation">Building the documentation</a></li>
@@ -176,6 +180,12 @@ familiar with the architecture.</p>
 mentioned technical report or the specific algorithm. A list of
 publications is available on the
 <a class="reference external" href="https://networkit.github.io/publications.html">website</a>.</p>
+<p>The rules of this guide carry an identifier: <code class="docutils literal notranslate"><span class="pre">P</span></code> for pull requests,
+<code class="docutils literal notranslate"><span class="pre">S</span></code> for style, <code class="docutils literal notranslate"><span class="pre">I</span></code> for input and results and <code class="docutils literal notranslate"><span class="pre">T</span></code> for tests. A
+review can cite a rule by its identifier and link to it. The anchor is
+the identifier in lower case, for example <code class="docutils literal notranslate"><span class="pre">DevGuide.html#s12</span></code>. A new
+rule gets the next free number, and the number of a removed rule is not
+used again.</p>
 <section id="contribution-workflow">
 <h2>Contribution Workflow<a class="headerlink" href="#contribution-workflow" title="Link to this heading">¶</a></h2>
 <p>The development of the NetworKit project takes place at our <a class="reference external" href="https://github.com/networkit/networkit">official repository on GitHub</a>.</p>
@@ -189,6 +199,10 @@ publications is available on the
 </ol>
 <p>In the following part we will take a closer look at each step of the workflow outlined above.
 To make it more tangible, let’s assume you want to contribute to NetworKit by adding a new algorithm to the existing suite.</p>
+<ul class="simple">
+<li><p><span class="target" id="p1">P1</span> Before you start, make sure that nobody else works on the same
+issue: look at its assignee and at the open pull requests.</p></li>
+</ul>
 <section id="fork-the-networkit-repository">
 <h3>1. Fork the NetworKit repository<a class="headerlink" href="#fork-the-networkit-repository" title="Link to this heading">¶</a></h3>
 <p>Visit our official repository on GitHub and click the ‘Fork’ button in the top right to create a personal fork in your account.</p>
@@ -249,6 +263,10 @@ If we’re assuming you’re creating an implementation of the shortest path alg
 <p>This can be done by visiting the <strong>Pull requests page</strong> (<a class="reference external" href="https://github.com/[YOUR-USERNAME]/[FORKED-NETWORKIT]/pulls">https://github.com/[YOUR-USERNAME]/[FORKED-NETWORKIT]/pulls</a>) of your NetworKit fork on GitHub and clicking on the green <strong>New pull request</strong> button at the top right side of the page.</p>
 <p>Here the <code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">fork</span></code> at the top should point to <code class="docutils literal notranslate"><span class="pre">networkit/networkit</span></code> and the base should be <code class="docutils literal notranslate"><span class="pre">master</span></code>. The <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">fork</span></code> should point to your fork of networkit and the <code class="docutils literal notranslate"><span class="pre">compare</span></code> branch to the right should point to the feature branch (<code class="docutils literal notranslate"><span class="pre">feature/[my-awesome-feature-name]</span></code>) you would like to create the pull request for.</p>
 <p>Once you’ve reviewed all changes, click the green <strong>Create pull request</strong> button and your pull request will be created.</p>
+<ul class="simple">
+<li><p><span class="target" id="p2">P2</span> State every change in behavior in the description of the pull
+request, also one that is a side effect of the change.</p></li>
+</ul>
 </section>
 <section id="participate-in-the-pull-request-discussion">
 <h3>5. Participate in the Pull Request Discussion<a class="headerlink" href="#participate-in-the-pull-request-discussion" title="Link to this heading">¶</a></h3>
@@ -269,21 +287,42 @@ In this process there are oftentimes questions that arise or small adjustments t
 <h2>Style guide<a class="headerlink" href="#style-guide" title="Link to this heading">¶</a></h2>
 <p>We want to ensure that code across NetworKit is easy to understand for existing as well as new developers. This is why new code added to the project should adhere to the existing code style. At this point in time, there is no comprehensive documentation about the code style being used in NetworKit but there are a few things to look out for:</p>
 <ul class="simple">
-<li><p>Compiler warnings are likely to turn into future errors. Try to fix
+<li><p><span class="target" id="s1">S1</span> Compiler warnings are likely to turn into future errors. Try to fix
 them as soon as they appear. Use the <code class="docutils literal notranslate"><span class="pre">-Wall</span></code> flag when compiling C++ code.</p></li>
-<li><p>Read some code to get used to the code style and try to adopt it.</p></li>
-<li><p>Document classes, methods and attributes in Doxygen style.</p></li>
-<li><p>Use the <code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">index</span></code> integer types for non-negative
+<li><p><span class="target" id="s2">S2</span> Read some code to get used to the code style and try to adopt it.</p></li>
+<li><p><span class="target" id="s3">S3</span> Document classes, methods and attributes in Doxygen style.</p></li>
+<li><p><span class="target" id="s4">S4</span> Use the <code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">index</span></code> integer types for non-negative
 integer quantities and indices.</p></li>
-<li><p>All member variables should be pointers and not references.</p></li>
-<li><p>In most cases, objects are passed by reference. New objects are
+<li><p><span class="target" id="s5">S5</span> All member variables should be pointers and not references.</p></li>
+<li><p><span class="target" id="s6">S6</span> In most cases, objects are passed by reference. New objects are
 stack-allocated and returned by value. Avoid <code class="docutils literal notranslate"><span class="pre">new</span></code>
 where possible.</p></li>
-<li><p>Use the <code class="docutils literal notranslate"><span class="pre">override</span></code> keyword to indicate that a method overrides a
+<li><p><span class="target" id="s7">S7</span> Use the <code class="docutils literal notranslate"><span class="pre">override</span></code> keyword to indicate that a method overrides a
 virtual method in the superclass.</p></li>
-<li><p>A class should be declared <code class="docutils literal notranslate"><span class="pre">final</span></code> unless it is a superclass.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">virtual</span></code> methods should only be declared in superclasses.</p></li>
-<li><p>In Python, indent using tabs, not spaces.</p></li>
+<li><p><span class="target" id="s8">S8</span> A class should be declared <code class="docutils literal notranslate"><span class="pre">final</span></code> unless it is a superclass.</p></li>
+<li><p><span class="target" id="s9">S9</span> <code class="docutils literal notranslate"><span class="pre">virtual</span></code> methods should only be declared in superclasses.</p></li>
+<li><p><span class="target" id="s10">S10</span> In Python, indent using tabs, not spaces.</p></li>
+<li><p><span class="target" id="s11">S11</span> In new files, open namespaces as one nested definition:
+<code class="docutils literal notranslate"><span class="pre">namespace</span> <span class="pre">NetworKit::Traversal</span> <span class="pre">{</span></code>.</p></li>
+<li><p><span class="target" id="s12">S12</span> Do not duplicate code. Search for an existing type alias or helper
+before you add one, move a shared one to a common header, and put a
+block that occurs twice into one helper.</p></li>
+<li><p><span class="target" id="s13">S13</span> Give constants a name (<code class="docutils literal notranslate"><span class="pre">std::numeric_limits&lt;uint64_t&gt;::digits</span></code>, not
+<code class="docutils literal notranslate"><span class="pre">64</span></code>), put repeated bit arithmetic into a helper, and use the
+utilities of <code class="docutils literal notranslate"><span class="pre">tlx</span></code>, for example <code class="docutils literal notranslate"><span class="pre">tlx::div_ceil</span></code>.</p></li>
+<li><p><span class="target" id="s14">S14</span> Use structured bindings for pairs and tuples:
+<code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">auto</span> <span class="pre">[u,</span> <span class="pre">v]</span> <span class="pre">=</span> <span class="pre">endpoints[id];</span></code>. Do not capture them in a
+lambda, clang-14 does not support it.</p></li>
+<li><p><span class="target" id="s15">S15</span> Split a long function such as <code class="docutils literal notranslate"><span class="pre">run()</span></code> along its phases, so that its
+main loop reads like the algorithm.</p></li>
+<li><p><span class="target" id="s16">S16</span> Put a comment on its own line above the code that it explains. A
+comment describes the case that the code handles, not the history of
+a bug, and it must agree with the code.</p></li>
+<li><p><span class="target" id="s17">S17</span> Throw <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> for an invalid argument. Python then
+raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p></li>
+<li><p><span class="target" id="s18">S18</span> Include the header of every name that a file uses, for example
+<code class="docutils literal notranslate"><span class="pre">&lt;stdexcept&gt;</span></code> for <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code>. Do not rely on the
+includes of another header.</p></li>
 </ul>
 <p>In order to maintain the same standard of code across the entire NetworKit code base, some coding standards are enforced. However, there is some automation to help developers with this. Below is a list of these standards and instructions on how to use the available automation tools that ensure your code adheres to them.</p>
 <ul class="simple">
@@ -302,6 +341,31 @@ In order to run the <code class="docutils literal notranslate"><span class="pre"
 </div>
 <p>To use a specific <code class="docutils literal notranslate"><span class="pre">clang-tidy</span></code> executable, set <code class="docutils literal notranslate"><span class="pre">-DNETWORKIT_CLANG_TIDY_EXECUTABLE</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">-DNETWORKIT_CLANG_TIDY_EXECUTABLE=clang-tidy-22</span></code>.</p>
 <p>In a nutshell, new developers should familiarise themselves with the existing code base and adapt the existing style in the C++ as well as Python code base when contributing to NetworKit. Always ensure your code is easy to understand and properly documented.</p>
+</section>
+<section id="input-and-results">
+<h2>Input and results<a class="headerlink" href="#input-and-results" title="Link to this heading">¶</a></h2>
+<p>An algorithm must be correct for every input that its interface accepts:</p>
+<ul class="simple">
+<li><p><span class="target" id="i1">I1</span> Enforce each precondition on the input with an exception whose
+message names it, or state it in the documentation of the C++ code
+and of the Python binding.</p></li>
+<li><p><span class="target" id="i2">I2</span> Reject NaN, and reject infinite values unless the algorithm gives
+them a meaning, for example an unlimited capacity.</p></li>
+<li><p><span class="target" id="i3">I3</span> Do not let a sentinel value (<code class="docutils literal notranslate"><span class="pre">none</span></code>,
+<code class="docutils literal notranslate"><span class="pre">std::numeric_limits&lt;T&gt;::max()</span></code>) reach an index or a sum.</p></li>
+<li><p><span class="target" id="i4">I4</span> Return early if the result is trivial but the general path would
+allocate much memory or do much work, for example a cycle basis of a
+forest.</p></li>
+<li><p><span class="target" id="i5">I5</span> Encode a result so that it identifies each element without
+ambiguity, for example edges by edge id if the graph can have
+parallel edges. Reject an input that allows no such encoding.</p></li>
+<li><p><span class="target" id="i6">I6</span> Check a length, a count or an id that is read from a file before it
+becomes an index or the size of an allocation.</p></li>
+<li><p><span class="target" id="i7">I7</span> State a new exception or a changed result in the documentation of the
+C++ code (<code class="docutils literal notranslate"><span class="pre">&#64;throws</span></code>, the valid range of a parameter) and of the
+Python binding. Add an entry to <code class="docutils literal notranslate"><span class="pre">CHANGES.md</span></code> if a call that worked
+before now behaves differently.</p></li>
+</ul>
 </section>
 <section id="report-bugs">
 <h2>Report bugs<a class="headerlink" href="#report-bugs" title="Link to this heading">¶</a></h2>
@@ -371,20 +435,49 @@ library. For more information read the <a class="reference external" href="https
 primer</a>. The Python
 test framework currently relies on <code class="docutils literal notranslate"><span class="pre">nose</span></code> to collect the tests.</p>
 <ul class="simple">
-<li><p>Each source folder contains a <code class="docutils literal notranslate"><span class="pre">test</span></code> folder with <code class="docutils literal notranslate"><span class="pre">googletest</span></code>
+<li><p><span class="target" id="t1">T1</span> Each source folder contains a <code class="docutils literal notranslate"><span class="pre">test</span></code> folder with <code class="docutils literal notranslate"><span class="pre">googletest</span></code>
 classes. Create the unit tests for each feature in the appropriate
 <code class="docutils literal notranslate"><span class="pre">test/*GTest</span></code> class by adding a <code class="docutils literal notranslate"><span class="pre">TEST_F</span></code> function.</p></li>
-<li><p>Prefix standard unit tests with <code class="docutils literal notranslate"><span class="pre">test</span></code> and experimental feature
+<li><p><span class="target" id="t2">T2</span> Prefix standard unit tests with <code class="docutils literal notranslate"><span class="pre">test</span></code> and experimental feature
 tests with <code class="docutils literal notranslate"><span class="pre">try</span></code>. A <code class="docutils literal notranslate"><span class="pre">test*</span></code> must pass when pushed to the main
 repository, a <code class="docutils literal notranslate"><span class="pre">try*</span></code> is allowed to fail.</p></li>
-<li><p>Keep the running time of test functions to the minimum needed for
+<li><p><span class="target" id="t3">T3</span> Keep the running time of test functions to the minimum needed for
 testing functionality. Testing should be fast, long-running unit
 tests look like infinite loops.</p></li>
-<li><p>If the unit test requires a data set, add the file to the <code class="docutils literal notranslate"><span class="pre">input/</span></code>
+<li><p><span class="target" id="t4">T4</span> If the unit test requires a data set, add the file to the <code class="docutils literal notranslate"><span class="pre">input/</span></code>
 folder. Only small data sets (a few kilobytes maximum) are acceptable
 in the repository.</p></li>
-<li><p>Any output files produced by unit tests must be written to the
+<li><p><span class="target" id="t5">T5</span> Any output files produced by unit tests must be written to the
 <code class="docutils literal notranslate"><span class="pre">output/</span></code> folder.</p></li>
+<li><p><span class="target" id="t6">T6</span> Check the message of an expected exception, not only its type:
+<code class="docutils literal notranslate"><span class="pre">EXPECT_THAT(callable,</span> <span class="pre">ThrowsMessage&lt;std::runtime_error&gt;(HasSubstr(&quot;...&quot;)))</span></code>
+in C++, <code class="docutils literal notranslate"><span class="pre">assertRaisesRegex</span></code> in Python.</p></li>
+<li><p><span class="target" id="t7">T7</span> Declare the GoogleMock matchers once per file
+(<code class="docutils literal notranslate"><span class="pre">using</span> <span class="pre">::testing::HasSubstr;</span></code>, sorted) and use them without the
+<code class="docutils literal notranslate"><span class="pre">testing::</span></code> prefix.</p></li>
+<li><p><span class="target" id="t8">T8</span> Compare containers with matchers (<code class="docutils literal notranslate"><span class="pre">SizeIs</span></code>, <code class="docutils literal notranslate"><span class="pre">IsEmpty</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ElementsAre</span></code>, <code class="docutils literal notranslate"><span class="pre">UnorderedElementsAre</span></code>), not through their size or
+a boolean.</p></li>
+<li><p><span class="target" id="t9">T9</span> Cover the inputs that the interface accepts or rejects: graphs with
+removed nodes, invalid arguments (also through the Python binding),
+infinite edge weights, sums that overflow, parallel edges, and input
+with an empty result.</p></li>
+<li><p><span class="target" id="t10">T10</span> Reach every path that the change touches. Where the code
+handles them, this includes the directed and the undirected case, the
+weighted and the unweighted case, a graph with a removed node and the
+empty graph.</p></li>
+<li><p><span class="target" id="t11">T11</span> Compare a deterministic result with its expected value, not
+only with a size, a sign or a finite value.</p></li>
+<li><p><span class="target" id="t12">T12</span> A regression test must fail on the code before the fix, also in a
+release build, where <code class="docutils literal notranslate"><span class="pre">assert</span></code> does nothing.</p></li>
+<li><p><span class="target" id="t13">T13</span> Each behavior that the description of the pull request claims has a
+test.</p></li>
+<li><p><span class="target" id="t14">T14</span> Use the smallest handmade graph that reaches the changed code, leave
+out an assertion that another assertion implies, and put the shared
+part of similar tests into a helper.</p></li>
+<li><p><span class="target" id="t15">T15</span> In Python tests, put the imports at the top of the file and name
+tests in camelCase (<code class="docutils literal notranslate"><span class="pre">testMalformedFilesRaise</span></code>). Follow the
+conventions of the file that you change.</p></li>
 </ul>
 <p>To build and run the tests you need the <a class="reference external" href="https://github.com/google/googletest">gtest
 library</a>. Assuming, gtest is
@@ -608,6 +701,8 @@ passing around large objects such as graphs. When in doubt, look at
 examples of similar classes already exposed. Listen to the Cython
 compiler - coming from C++, its error messages are in general pleasantly
 human-readable.</p>
+<section id="adding-new-c-modules-to-python">
+<h3>Adding new C++ Modules to Python<a class="headerlink" href="#adding-new-c-modules-to-python" title="Link to this heading">¶</a></h3>
 <p>After having added a new C++ module to NetwoKit, you need to do the same
 in Cython before the new code is available in Python.
 According to the NetwoKit naming conventions, the corresponding Cython file
@@ -646,6 +741,7 @@ types as they import several data types.</p></li>
 The <code class="docutils literal notranslate"><span class="pre">features</span></code> module has now been exposed to Python.</p></li>
 </ol>
 </div></blockquote>
+</section>
 </section>
 <section id="make-algorithms-interruptable-with-ctrl-c-sigint">
 <h2>Make algorithms interruptable with CTRL+C/SIGINT<a class="headerlink" href="#make-algorithms-interruptable-with-ctrl-c-sigint" title="Link to this heading">¶</a></h2>
