@@ -144,6 +144,7 @@
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stack&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/base/Algorithm.hpp&gt;</span>
@@ -209,6 +210,7 @@
 
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">applyConstraints</span><span class="p">(</span><span class="n">edgeid</span><span class="w"> </span><span class="n">edgeId</span><span class="p">,</span><span class="w"> </span><span class="n">edgeid</span><span class="w"> </span><span class="n">parentEdgeId</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">removeBackEdges</span><span class="p">(</span><span class="n">edgeid</span><span class="w"> </span><span class="n">edgeId</span><span class="p">,</span><span class="w"> </span><span class="n">NodeT</span><span class="w"> </span><span class="n">parentNode</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">buildDfsGraph</span><span class="p">();</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">sortAdjacencyListByNestingDepth</span><span class="p">();</span>
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">conflicting</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Interval</span><span class="w"> </span><span class="o">&amp;</span><span class="n">interval</span><span class="p">,</span><span class="w"> </span><span class="n">edgeid</span><span class="w"> </span><span class="n">edgeId</span><span class="p">);</span>
 <span class="w">    </span><span class="n">count</span><span class="w"> </span><span class="nf">getLowestLowPoint</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ConflictPair</span><span class="w"> </span><span class="o">&amp;</span><span class="n">conflictPair</span><span class="p">);</span>
@@ -228,13 +230,22 @@
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">edgeid</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parentEdgeIds</span><span class="p">;</span><span class="w"> </span><span class="c1">// parent edge for each vertex (nullEdgeId if root)</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">NodeT</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parentNodes</span><span class="p">;</span><span class="w">    </span><span class="c1">// parent vertex for each vertex (NullNodeId&lt;NodeT&gt; if root)</span>
 
+<span class="w">    </span><span class="c1">// Per-vertex position in the adjacency list of the input graph where dfsOrientation resumes</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">index</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nextNeighborToOrient</span><span class="p">;</span>
+
 <span class="w">    </span><span class="c1">// For each *underlying* edge ID, remember the DFS orientation's head (v)</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">NodeT</span><span class="o">&gt;</span><span class="w"> </span><span class="n">edgeEndpoints</span><span class="p">;</span><span class="w"> </span><span class="c1">// edgeEndpoints[eid] = v in oriented DFS edge (u -&gt; v)</span>
 
 <span class="w">    </span><span class="c1">// Conflict stack</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">stack</span><span class="o">&lt;</span><span class="n">ConflictPair</span><span class="o">&gt;</span><span class="w"> </span><span class="n">stack</span><span class="p">;</span>
-<span class="w">    </span><span class="c1">// DFS graph with tree/back orientation</span>
-<span class="w">    </span><span class="n">GraphT</span><span class="w"> </span><span class="n">dfsGraph</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Edges in the order dfsOrientation orients them, as (tail, edge id)</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">NodeT</span><span class="p">,</span><span class="w"> </span><span class="n">edgeid</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">orientedEdges</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// DFS graph with tree/back orientation in CSR format: the arcs leaving node u are</span>
+<span class="w">    </span><span class="c1">// [arcBegin[u], arcBegin[u + 1]); arc a leads to arcHead[a] along input edge arcEdgeId[a].</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">index</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arcBegin</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">NodeT</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arcHead</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">edgeid</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arcEdgeId</span><span class="p">;</span>
 <span class="p">};</span>
 
 <span class="k">using</span><span class="w"> </span><span class="n">LeftRightPlanarityCheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenericLeftRightPlanarityCheck</span><span class="o">&lt;</span><span class="n">Graph</span><span class="o">&gt;</span><span class="p">;</span>
