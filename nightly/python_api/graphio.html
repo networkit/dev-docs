@@ -627,6 +627,8 @@ if the same element also contains spells)</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.graphio.</span></span><span class="sig-name descname"><span class="pre">GMLGraphReader</span></span><a class="headerlink" href="#networkit.graphio.GMLGraphReader" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#networkit.graphio.GraphReader" title="networkit.graphio.GraphReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphReader</span></code></a></p>
 <p>Reader for the GML graph format, which is documented here: <a class="reference external" href="http://www.fim.uni-passau.de/fileadmin/files/lehrstuhl/brandenburg/projekte/gml/gml-technical-report.pdf">http://www.fim.uni-passau.de/fileadmin/files/lehrstuhl/brandenburg/projekte/gml/gml-technical-report.pdf</a></p>
+<p>The graph is weighted if any edge has a <cite>weight</cite> attribute; edges without one get weight 1.
+Reading raises a RuntimeError if an edge weight is not a finite number.</p>
 </dd></dl>
 
 <dl class="py class">
