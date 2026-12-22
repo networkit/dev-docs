@@ -703,7 +703,8 @@ Enforces the sequential bucket priority queue algorithm. Default: False</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.centrality.CoreDecomposition.getPartition">
 <span class="sig-name descname"><span class="pre">getPartition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#networkit.centrality.CoreDecomposition.getPartition" title="Link to this definition">¶</a></dt>
-<dd><p>Get the k-shells as a partition object.</p>
+<dd><p>Get the k-shells as a partition object. The subset id of a node is its
+core number; deleted nodes are not assigned to any subset.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The k-shells.</p>
@@ -2428,6 +2429,48 @@ but consider that the resulting vector could be longer than k.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list(int)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="networkit.centrality.VoteRank">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.centrality.</span></span><span class="sig-name descname"><span class="pre">VoteRank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">G</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.centrality.VoteRank" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#networkit.centrality.Centrality" title="networkit.centrality.Centrality"><code class="xref py py-class docutils literal notranslate"><span class="pre">Centrality</span></code></a></p>
+<p>Identifies a set of influential spreaders with the VoteRank algorithm from “Identifying a set of
+influential spreaders in complex networks” by J. Zhang et al. (2016). Nodes vote for their
+neighbors and the node with the most votes is elected in each round. The elected node stops
+voting and its neighbors lose 1 / (average degree) of their voting ability, which keeps the
+spreaders apart.</p>
+<p>In directed graphs a node receives the votes of its out-neighbors, an elected node weakens
+them, and the average degree is the average out-degree. Edge weights are ignored. A node does
+not vote for itself: self-loops are ignored, also in the average degree.</p>
+<p>run() raises OverflowError if the votes of a node do not fit into 64 bits. Votes are counted
+exactly as integers, so this needs a graph with billions of edges.</p>
+<p>The score of a spreader is the number of votes it received when it was elected, the score of
+any other node is 0. Scores do not increase from one round to the next and ties go to the
+smaller node id, so ranking() starts with the spreaders in order of election.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>G</strong> (<em>networkit.Graph</em>) – The graph.</p></li>
+<li><p><strong>k</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum number of spreaders. The algorithm stops earlier if no node gets votes. By default
+it continues until then.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="networkit.centrality.VoteRank.spreaders">
+<span class="sig-name descname"><span class="pre">spreaders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#networkit.centrality.VoteRank.spreaders" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the elected spreaders, in order of election.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The spreaders, the most influential one first.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list(int)</p>
 </dd>
 </dl>
 </dd></dl>
