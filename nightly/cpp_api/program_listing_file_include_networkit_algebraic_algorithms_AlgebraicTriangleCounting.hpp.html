@@ -142,6 +142,8 @@
 <span class="cp">#ifndef NETWORKIT_ALGEBRAIC_ALGORITHMS_ALGEBRAIC_TRIANGLE_COUNTING_HPP_</span>
 <span class="cp">#define NETWORKIT_ALGEBRAIC_ALGORITHMS_ALGEBRAIC_TRIANGLE_COUNTING_HPP_</span>
 
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdexcept&gt;</span>
+
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/base/Algorithm.hpp&gt;</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">NetworKit</span><span class="w"> </span><span class="p">{</span>
@@ -156,7 +158,10 @@
 
 <span class="w">    </span><span class="n">count</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="n">node</span><span class="w"> </span><span class="n">u</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">assureFinished</span><span class="p">();</span>
-<span class="w">        </span><span class="n">assert</span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">numberOfRows</span><span class="p">());</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">nodeScores</span><span class="p">.</span><span class="n">size</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">invalid_argument</span><span class="p">(</span>
+<span class="w">                </span><span class="s">"AlgebraicTriangleCounting::score: node index out of range"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">nodeScores</span><span class="p">[</span><span class="n">u</span><span class="p">];</span>
 <span class="w">    </span><span class="p">}</span>
 
