@@ -231,10 +231,6 @@
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit11DenseMatrix11DenseMatrixE5count5countRKNSt6vectorIdEEd">
 <span class="target" id="classNetworKit_1_1DenseMatrix_1a0755e806b01c58bb71d9f8078b951c17"></span><span class="sig-name descname"><span class="n"><span class="pre">DenseMatrix</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="typedef_namespaceNetworKit_1a449ea33fc1a43a759bbbb3dedbd62e1a.html#_CPPv4N9NetworKit5countE" title="NetworKit::count"><span class="n"><span class="pre">count</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">nRows</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a449ea33fc1a43a759bbbb3dedbd62e1a.html#_CPPv4N9NetworKit5countE" title="NetworKit::count"><span class="n"><span class="pre">count</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">nCols</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">entries</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">zero</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrix11DenseMatrixE5count5countRKNSt6vectorIdEEd" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Constructs an instance of <a class="reference internal" href="#classNetworKit_1_1DenseMatrix"><span class="std std-ref">DenseMatrix</span></a> given the number of rows (<em>nRows</em>) and the number of columns (<em>nCols</em>) and its values (<em>entries</em>). </p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The size of the <em>entries</em> vector should be equal to <em>nRows</em> * <em>nCols</em>. </p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -243,6 +239,9 @@
 <li><p><strong>entries</strong> – Entries of the matrix. </p></li>
 <li><p><strong>zero</strong> – The zero element (default is 0.0). </p></li>
 </ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the size of <em>entries</em> is not <em>nRows</em> * <em>nCols</em>. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -363,8 +362,17 @@
 <dt class="sig sig-object cpp" id="_CPPv4NK9NetworKit11DenseMatrixclE5index5index">
 <span class="target" id="classNetworKit_1_1DenseMatrix_1ae9f376b6a59fa37cd68529f46bdbb90a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">()</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">j</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit11DenseMatrixclE5index5index" title="Link to this definition">¶</a><br /></dt>
 <dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>i</strong> – The row index. </p></li>
+<li><p><strong>j</strong> – The column index. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>i</em> or <em>j</em> is out of range. </p>
+</dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Value at matrix position (i,j). </p>
+<dd class="field-odd"><p>Value at matrix position (<em>i</em>, <em>j</em>). </p>
 </dd>
 </dl>
 </dd></dl>
@@ -372,13 +380,38 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit11DenseMatrixclE5index5index">
 <span class="target" id="classNetworKit_1_1DenseMatrix_1a23e847a7eaaeaadcc4bb628171a6864a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">()</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">j</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrixclE5index5index" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Set the matrix at position (<em>i</em>, <em>j</em>) to <em>value</em>. </p>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>i</strong> – The row index. </p></li>
+<li><p><strong>j</strong> – The column index. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>i</em> or <em>j</em> is out of range. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Reference to the value at matrix position (<em>i</em>, <em>j</em>). </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit11DenseMatrix8setValueE5index5indexd">
 <span class="target" id="classNetworKit_1_1DenseMatrix_1a4bf9ae610c1476188fb602dde55fd343"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">i</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a41e30d07038ef847798f304a60ea2902.html#_CPPv4N9NetworKit5indexE" title="NetworKit::index"><span class="n"><span class="pre">index</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">j</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrix8setValueE5index5indexd" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Set the matrix at position (<em>i</em>, <em>j</em>) to <em>value</em>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>i</strong> – The row index. </p></li>
+<li><p><strong>j</strong> – The column index. </p></li>
+<li><p><strong>value</strong> – The new value. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>i</em> or <em>j</em> is out of range. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -416,6 +449,12 @@
 <span class="target" id="classNetworKit_1_1DenseMatrix_1a14864d470fb55d64e6011211b786ed7e"></span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">+</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit11DenseMatrixplERK11DenseMatrix" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Adds this matrix to <em>other</em> and returns the result. </p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The matrix to add. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the dimensions of this matrix and <em>other</em> differ. </p>
+</dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The sum of this matrix and <em>other</em>. </p>
 </dd>
@@ -427,6 +466,12 @@
 <span class="target" id="classNetworKit_1_1DenseMatrix_1aaaf6e38d133291d0dd22db7d631b14fc"></span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">+=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrixpLERK11DenseMatrix" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Adds <em>other</em> to this matrix. </p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The matrix to add. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the dimensions of this matrix and <em>other</em> differ. </p>
+</dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Reference to this matrix. </p>
 </dd>
@@ -438,6 +483,12 @@
 <span class="target" id="classNetworKit_1_1DenseMatrix_1a6daf268a70e4a301e19f2142dde8bfe4"></span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit11DenseMatrixmiERK11DenseMatrix" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Subtracts <em>other</em> from this matrix and returns the result. </p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The matrix to subtract. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the dimensions of this matrix and <em>other</em> differ. </p>
+</dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The difference of this matrix and <em>other</em>. </p>
 </dd>
@@ -449,6 +500,12 @@
 <span class="target" id="classNetworKit_1_1DenseMatrix_1a4d3aa5b8d24943b293514b4bb012feb8"></span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit11DenseMatrixmIERK11DenseMatrix" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Subtracts <em>other</em> from this matrix. </p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The matrix to subtract. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the dimensions of this matrix and <em>other</em> differ. </p>
+</dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Reference to this matrix. </p>
 </dd>
@@ -482,6 +539,12 @@
 <span class="target" id="classNetworKit_1_1DenseMatrix_1abd1e202ed882bbaf940b10c54a85fb60"></span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">vector</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit11DenseMatrixmlERK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Multiplies this matrix with <em>vector</em> and returns the result. </p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vector</strong> – The column vector to multiply with. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>vector</em> is transposed or its dimension does not match the number of columns of this matrix. </p>
+</dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The result of multiplying this matrix with <em>vector</em>. </p>
 </dd>
@@ -493,6 +556,12 @@
 <span class="target" id="classNetworKit_1_1DenseMatrix_1ad52708ee77e9dd6b521b4019ed301120"></span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit11DenseMatrixmlERK11DenseMatrix" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Multiplies this matrix with <em>other</em> and returns the result in a new matrix. </p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The matrix to multiply with. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the number of columns of this matrix does not match the number of rows of <em>other</em>. </p>
+</dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The result of multiplying this matrix with <em>other</em>. </p>
 </dd>
@@ -534,9 +603,12 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>rowIndices</strong> – </p></li>
-<li><p><strong>columnIndices</strong> – </p></li>
+<li><p><strong>rowIndices</strong> – The row indices to extract. </p></li>
+<li><p><strong>columnIndices</strong> – The column indices to extract. </p></li>
 </ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if any row or column index is out of range. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -548,10 +620,13 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>rowIndices</strong> – </p></li>
-<li><p><strong>columnIndices</strong> – </p></li>
-<li><p><strong>source</strong> – </p></li>
+<li><p><strong>rowIndices</strong> – The row indices to assign to. </p></li>
+<li><p><strong>columnIndices</strong> – The column indices to assign to. </p></li>
+<li><p><strong>source</strong> – The source matrix. </p></li>
 </ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the dimensions do not match or any row or column index is out of range. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -688,7 +763,13 @@
 <dd><p>Decomposes the given <em>matrix</em> into lower L and upper U matrix (in-place). </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>matrix</strong> – The matrix to decompose into LU. </p>
+<dd class="field-odd"><p><strong>matrix</strong> – Square matrix to decompose. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>matrix</em> is not square. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if a zero pivot is encountered. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -705,7 +786,10 @@
 </ul>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if a zero pivot is encountered. </p>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>matrix</em> is not square. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if a zero pivot is encountered. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -717,12 +801,18 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>LU</strong> – Matrix decomposed into lower L and upper U matrix. </p></li>
-<li><p><strong>b</strong> – Right-hand side. </p></li>
+<li><p><strong>LU</strong> – Square matrix decomposed into lower L and upper U matrix. </p></li>
+<li><p><strong>b</strong> – Right-hand side with dimension equal to the number of rows of <em>LU</em>. </p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Solution vector x to the linear equation system LU * x = b. </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>LU</em> is not square or <em>b</em> has the wrong dimension. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if a zero pivot is encountered. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Solution vector x to the linear equation system LU * x = b. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -734,13 +824,19 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>LU</strong> – Matrix decomposed into lower L and upper U matrix. </p></li>
-<li><p><strong>permutation</strong> – Row permutation returned by the pivoted LUDecomposition. </p></li>
-<li><p><strong>b</strong> – Right-hand side. </p></li>
+<li><p><strong>LU</strong> – Square matrix decomposed into lower L and upper U matrix. </p></li>
+<li><p><strong>permutation</strong> – Row permutation returned by the pivoted LUDecomposition, with one valid index per row of <em>LU</em>. </p></li>
+<li><p><strong>b</strong> – Right-hand side with dimension equal to the number of rows of <em>LU</em>. </p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Solution vector x to the linear equation system A * x = b. </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if dimensions or permutation entries are invalid. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if a zero pivot is encountered. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Solution vector x to the linear equation system A * x = b. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -749,10 +845,6 @@
 <dt class="sig sig-object cpp" id="_CPPv4I0EN9NetworKit11DenseMatrix14binaryOperatorE11DenseMatrixRK11DenseMatrixRK11DenseMatrix1L">
 <span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">L</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classNetworKit_1_1DenseMatrix_1a369544892518c5435ef2ac2dda7a182a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">binaryOperator</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">A</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit11DenseMatrixE" title="NetworKit::DenseMatrix"><span class="n"><span class="pre">DenseMatrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">B</span></span>, <a class="reference internal" href="#_CPPv4I0EN9NetworKit11DenseMatrix14binaryOperatorE11DenseMatrixRK11DenseMatrixRK11DenseMatrix1L" title="NetworKit::DenseMatrix::binaryOperator::L"><span class="n"><span class="pre">L</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">binaryOp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN9NetworKit11DenseMatrix14binaryOperatorE11DenseMatrixRK11DenseMatrixRK11DenseMatrix1L" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Computes <em>A</em> <em>binaryOp</em> <em>B</em> on the elements of matrix <em>A</em> and matrix <em>B</em>. </p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><em>A</em> and <em>B</em> must have the same dimensions. </p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -761,8 +853,11 @@
 <li><p><strong>binaryOp</strong> – Function handling (double, double) -&gt; double </p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>A</em> <em>binaryOp</em> <em>B</em>. </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>A</em> and <em>B</em> do not have the same dimensions. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>A</em> <em>binaryOp</em> <em>B</em>. </p>
 </dd>
 </dl>
 </dd></dl>
