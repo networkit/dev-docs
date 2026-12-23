@@ -257,7 +257,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;networkit.centrality.ApproxGroupBetweenness at 0x7fd982ed48e0&gt;
+&lt;networkit.centrality.ApproxGroupBetweenness at 0x7f852cf517b0&gt;
 </pre></div></div>
 </div>
 <p>After running the algorithm, we can extract some information about the group betweenness centrality, e.g. the group with the highest approximate betweenness centrality score.</p>
@@ -276,7 +276,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[0, 33, 32, 2, 1, 31, 23, 3, 27, 6]
+[0, 33, 32, 2, 1, 31, 23, 27, 13, 5]
 </pre></div></div>
 </div>
 <p>One may also have a group of nodes and be interested in the group’s betweeness centrality score. The function <a href="#id1"><span class="problematic" id="id2">`scoreOfGroup(group, normalized=False) &lt;&gt;`__</span></a> returns the betweenness centrality score of the list of nodes in <code class="docutils literal notranslate"><span class="pre">group</span></code>.</p>
@@ -331,7 +331,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;networkit.centrality.GroupCloseness at 0x7fd982ed4f40&gt;
+&lt;networkit.centrality.GroupCloseness at 0x7f84e1cba140&gt;
 </pre></div></div>
 </div>
 <p><a class="reference external" href="https://networkit.github.io/dev-docs/python_api/centrality.html?highlight=groupma#networkit.centrality.GroupCloseness.groupMaxCloseness">groupMaxCloseness()</a> returns the group of <code class="docutils literal notranslate"><span class="pre">k</span></code> nodes computed by the algorithm.</p>
@@ -350,7 +350,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[0, 33, 31, 16, 6, 30, 32, 29, 28, 26]
+[0, 33, 31, 16, 6, 30, 32, 29, 28, 27]
 </pre></div></div>
 </div>
 <p><a class="reference external" href="https://networkit.github.io/dev-docs/python_api/centrality.html?highlight=scoreof#networkit.centrality.GroupCloseness.scoreOfGroup">scoreOfGroup(group)</a> takes a group of nodes as input, and returns the group’s closeness centrality score. The score is returned as a value between 0 and 1: a score of 1 indicates maximum group closeness centrality.</p>
@@ -409,7 +409,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Initial group [7, 12, 26, 27, 30] has score 0.020
+Initial group [1, 2, 6, 15, 20] has score 0.024
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -427,7 +427,7 @@ Initial group [7, 12, 26, 27, 30] has score 0.020
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Final group [12, 27, 0, 7, 33] has score 0.032
+Final group [1, 0, 32, 6, 2] has score 0.031
 </pre></div></div>
 </div>
 <p>The LS-Restrict algorithm for group closeness only allows swaps between vertices in the group and their neighbors outside. Because it considers less candidates for a swap it is faster than Grow-Shrink, but might yield results with lower quality.</p>
@@ -449,7 +449,7 @@ Final group [12, 27, 0, 7, 33] has score 0.032
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Initial group [1, 9, 17, 24, 27] has score 0.021
+Initial group [33, 4, 14, 21, 27] has score 0.027
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -467,7 +467,7 @@ Initial group [1, 9, 17, 24, 27] has score 0.021
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Final group [33, 27, 17, 24, 1] has score 0.027
+Final group [0, 27, 21, 14, 33] has score 0.032
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -488,7 +488,7 @@ Final group [33, 27, 17, 24, 1] has score 0.027
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Initial group [2, 12, 14, 18, 30] has score 0.592
+Initial group [33, 8, 11, 28, 30] has score 0.690
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -506,7 +506,7 @@ Initial group [2, 12, 14, 18, 30] has score 0.592
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Final group [33, 0, 30, 31, 5] has score 1.000
+Final group [33, 0, 31, 6, 28] has score 1.000
 </pre></div></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">GroupClosenessLocalSearch</span></code> evaluates all possible single-swaps between vertices in the group and the vertices outside. Its time complexity is <span class="math notranslate nohighlight">\(O(k \cdot (n - k))\)</span>, compared to the aforementioned algorithms for group closeness it is slower, but it yields groups with higher group closeness score.</p>
@@ -533,7 +533,7 @@ Final group [33, 0, 30, 31, 5] has score 1.000
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Initial group [2, 4, 19, 21, 29] has score 0.674
+Initial group [2, 11, 18, 26, 27] has score 0.630
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -551,7 +551,7 @@ Initial group [2, 4, 19, 21, 29] has score 0.674
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[33, 0, 24, 16, 5, 29, 28, 26, 12, 25]
+[33, 0, 24, 16, 5, 29, 28, 27, 26, 25]
 </pre></div></div>
 </div>
 </section>
@@ -584,7 +584,7 @@ Initial group [2, 4, 19, 21, 29] has score 0.674
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;networkit.centrality.GroupDegree at 0x7fd982ed4e50&gt;
+&lt;networkit.centrality.GroupDegree at 0x7f84e1dd8e20&gt;
 </pre></div></div>
 </div>
 <p><a class="reference external" href="https://networkit.github.io/dev-docs/python_api/centrality.html?highlight=groupma#networkit.centrality.GroupDegree.groupMaxDegree">groupMaxDegree()</a> returns the group of <code class="docutils literal notranslate"><span class="pre">k</span></code> nodes computed by the algorithm.</p>
@@ -603,7 +603,7 @@ Initial group [2, 4, 19, 21, 29] has score 0.674
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[33, 0, 31, 6, 16, 5, 25, 24, 27, 23]
+[33, 0, 31, 6, 5, 16, 25, 24, 23, 27]
 </pre></div></div>
 </div>
 <p><a class="reference external" href="https://networkit.github.io/dev-docs/python_api/centrality.html?highlight=scoreof#networkit.centrality.GroupDegree.scoreOfGroup">scoreOfGroup(group)</a> takes a group of nodes as input parameter, and returns the group’s degree centrality score.</p>

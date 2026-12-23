@@ -337,8 +337,11 @@
 <span class="target" id="classNetworKit_1_1Vector_1affa22f69d4ec9ab664efa0ee81178d21"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit6VectormlERK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Computes the inner product (dot product) of this vector and <em>other</em>. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The result of the inner product. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the orientations are incompatible or the dimensions differ. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The result of the inner product. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -348,8 +351,11 @@
 <span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Matrix</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1DynamicMatrix.html#_CPPv4N9NetworKit13DynamicMatrixE" title="NetworKit::DynamicMatrix"><span class="n"><span class="pre">DynamicMatrix</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classNetworKit_1_1Vector_1a2c08cfd511a94b725e712e0204a9d0f2"></span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0ENK9NetworKit6VectormlE6VectorRK6Matrix" title="NetworKit::Vector::operator*::Matrix"><span class="n"><span class="pre">Matrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">matrix</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I0ENK9NetworKit6VectormlE6VectorRK6Matrix" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Multiplies this vector with <em>matrix</em> and returns the result. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The result of multiplying this vector with <em>matrix</em>. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the vector is not transposed or the dimensions differ. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The result of multiplying this vector with <em>matrix</em>. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -397,8 +403,11 @@
 <span class="target" id="classNetworKit_1_1Vector_1a8ceae0b817e0a6fd7eeb230c43afb079"></span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">+</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit6VectorplERK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Adds this vector to <em>other</em> and returns the result. Note that the dimensions of the vectors have to be the same. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sum of this vector and <em>other</em>. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the orientations differ or the dimensions differ. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The sum of this vector and <em>other</em>. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -414,8 +423,11 @@
 <span class="target" id="classNetworKit_1_1Vector_1a32d8351caa23a43e301fe00c50a9d9c2"></span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">+=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit6VectorpLERK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Adds <em>other</em> to this vector. Note that the dimensions of the vectors have to be the same. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Reference to this vector. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the orientations differ or the dimensions differ. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Reference to this vector. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -431,8 +443,11 @@
 <span class="target" id="classNetworKit_1_1Vector_1a877cfc0f6e06693438858328a2542b2e"></span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit6VectormiERK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Subtracts <em>other</em> from this vector and returns the result. Note that the dimensions of the vectors have to be the same. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The difference of this vector and <em>other</em>. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the orientations differ or the dimensions differ. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The difference of this vector and <em>other</em>. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -448,8 +463,11 @@
 <span class="target" id="classNetworKit_1_1Vector_1ae7a5b0f311498cf50176e33a273ab88e"></span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit6VectormIERK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Subtracts <em>other</em> from this vector. Note that the dimensions of the vectors have to be the same. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Reference to this vector. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the orientations differ or the dimensions differ. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Reference to this vector. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -520,8 +538,11 @@
 <span class="target" id="classNetworKit_1_1Vector_1a86ff775b7bca2ebddaf0bb5e87335d43"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">innerProduct</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v1</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">v2</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit6Vector12innerProductERK6VectorRK6Vector" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Computes the inner product (dot product) of the vectors <em>v1</em> and <em>v2</em>. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The result of the inner product. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the vector dimensions differ. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The result of the inner product. </p>
 </dd>
 </dl>
 </dd></dl>
