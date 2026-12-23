@@ -142,7 +142,7 @@
 <span class="cp">#ifndef NETWORKIT_FLOW_DINIC_HPP_</span>
 <span class="cp">#define NETWORKIT_FLOW_DINIC_HPP_</span>
 
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;deque&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/base/Algorithm.hpp&gt;</span>
@@ -159,18 +159,31 @@
 <span class="w">    </span><span class="n">edgeweight</span><span class="w"> </span><span class="nf">getMaxFlow</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
 
 <span class="k">private</span><span class="o">:</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">initializeResidualGraph</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">initializeResidualNetwork</span><span class="p">();</span>
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">canReachTargetInLevelGraph</span><span class="p">();</span>
-<span class="w">    </span><span class="n">edgeweight</span><span class="w"> </span><span class="nf">computeBlockingPath</span><span class="p">();</span>
+<span class="w">    </span><span class="n">edgeweight</span><span class="w"> </span><span class="nf">computeBlockingFlow</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// Pushes the bottleneck capacity along path, truncates path before its first saturated arc and</span>
+<span class="w">    </span><span class="c1">// returns the bottleneck.</span>
+<span class="w">    </span><span class="n">edgeweight</span><span class="w"> </span><span class="nf">augment</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">index</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">path</span><span class="p">);</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Graph</span><span class="w"> </span><span class="o">*</span><span class="n">graph</span><span class="p">;</span>
 <span class="w">    </span><span class="n">node</span><span class="w"> </span><span class="n">source</span><span class="p">;</span>
 <span class="w">    </span><span class="n">node</span><span class="w"> </span><span class="n">target</span><span class="p">;</span>
 <span class="w">    </span><span class="n">edgeweight</span><span class="w"> </span><span class="n">maxFlow</span><span class="p">{};</span>
-<span class="w">    </span><span class="n">Graph</span><span class="w"> </span><span class="n">residualGraph</span><span class="p">;</span>
-<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&lt;</span><span class="n">node</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">parents</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Residual network in CSR format. Each edge (u, v) of the input graph contributes the arc</span>
+<span class="w">    </span><span class="c1">// u -&gt; v with its capacity and the arc v -&gt; u with capacity 0; arc a and reverseArc[a] are the</span>
+<span class="w">    </span><span class="c1">// two arcs of the same edge. The arcs leaving u are arcBegin[u], ..., arcBegin[u + 1] - 1.</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">index</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arcBegin</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">node</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arcHead</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">index</span><span class="o">&gt;</span><span class="w"> </span><span class="n">reverseArc</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">edgeweight</span><span class="o">&gt;</span><span class="w"> </span><span class="n">residualCapacity</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Distance of each node from the source in the current level graph, or -1 if not reached.</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int64_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">level</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// The next arc to try leaving each node, while computing a blocking flow.</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">index</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nextArc</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// An arc whose residual capacity falls to this fraction of the capacity of its edge or below</span>
+<span class="w">    </span><span class="c1">// is saturated.</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">RELATIVE_TOLERANCE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-12</span><span class="p">;</span>
-<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ABSOLUTE_TOLERANCE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-15</span><span class="p">;</span>
-<span class="w">    </span><span class="n">edgeweight</span><span class="w"> </span><span class="n">tolerance</span><span class="p">{};</span>
 <span class="p">};</span>
 <span class="p">}</span><span class="w"> </span><span class="c1">// namespace NetworKit</span>
 <span class="cp">#endif </span><span class="c1">// NETWORKIT_FLOW_DINIC_HPP_</span>

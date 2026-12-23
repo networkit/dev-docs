@@ -192,6 +192,11 @@ blocking-flow algorithm.</p>
 <li><p><strong>sink</strong> (<em>int</em>) – Target node identifier.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the graph is not directed or not weighted, if source equals sink,
+if source or sink is not a node of the graph, or (in run()) if a
+capacity is negative, infinite or NaN.</p>
+</dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.flow.Dinic.getMaxFlow">
