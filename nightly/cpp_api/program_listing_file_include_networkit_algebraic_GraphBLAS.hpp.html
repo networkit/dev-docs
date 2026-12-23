@@ -98,14 +98,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-22)"
+	        data-docs-version-label="Nightly (2026-12-23)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-22)"
+	        data-docs-nightly-label="Nightly (2026-12-23)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-22)</option>
+	  <option value="nightly" selected>Nightly (2026-12-23)</option>
 	</select>
 </div>
 
@@ -142,12 +142,38 @@
 <span class="cp">#ifndef NETWORKIT_ALGEBRAIC_GRAPH_BLAS_HPP_</span>
 <span class="cp">#define NETWORKIT_ALGEBRAIC_GRAPH_BLAS_HPP_</span>
 
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdexcept&gt;</span>
+
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/algebraic/AlgebraicGlobals.hpp&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/algebraic/Semirings.hpp&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/algebraic/SparseAccumulator.hpp&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/algebraic/Vector.hpp&gt;</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">GraphBLAS</span><span class="w"> </span><span class="p">{</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Impl</span><span class="w"> </span><span class="p">{</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">SemiRing</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">validateMxVInput</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="o">&amp;</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="n">isTransposed</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">invalid_argument</span><span class="p">(</span><span class="s">"GraphBLAS::MxV: vector must not be transposed"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">numberOfColumns</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">getDimension</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">invalid_argument</span><span class="p">(</span><span class="s">"GraphBLAS::MxV: matrix/vector dimension mismatch"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">getZero</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">SemiRing</span><span class="o">::</span><span class="n">zero</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">invalid_argument</span><span class="p">(</span><span class="s">"GraphBLAS::MxV: incompatible semiring zero"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">validateMxVOutput</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="o">&amp;</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">getDimension</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">numberOfRows</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">invalid_argument</span><span class="p">(</span><span class="s">"GraphBLAS::MxV: output vector is too small"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace Impl</span>
 
 <span class="c1">// ****************************************************</span>
 <span class="c1">//                      Operations</span>
@@ -290,9 +316,7 @@
 
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">SemiRing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArithmeticSemiring</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="o">&gt;</span>
 <span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="n">MxV</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="o">&amp;</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">v</span><span class="p">.</span><span class="n">isTransposed</span><span class="p">());</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">numberOfColumns</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">getDimension</span><span class="p">());</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">getZero</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SemiRing</span><span class="o">::</span><span class="n">zero</span><span class="p">());</span>
+<span class="w">    </span><span class="n">Impl</span><span class="o">::</span><span class="n">validateMxVInput</span><span class="o">&lt;</span><span class="n">SemiRing</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="o">&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
 <span class="w">    </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">numberOfRows</span><span class="p">(),</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">getZero</span><span class="p">());</span>
 
 <span class="w">    </span><span class="n">A</span><span class="p">.</span><span class="n">parallelForNonZeroElementsInRowOrder</span><span class="p">(</span>
@@ -305,9 +329,8 @@
 
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">SemiRing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArithmeticSemiring</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="o">&gt;</span>
 <span class="kt">void</span><span class="w"> </span><span class="n">MxV</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="o">&amp;</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">v</span><span class="p">.</span><span class="n">isTransposed</span><span class="p">());</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">numberOfColumns</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">getDimension</span><span class="p">());</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">getZero</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SemiRing</span><span class="o">::</span><span class="n">zero</span><span class="p">());</span>
+<span class="w">    </span><span class="n">Impl</span><span class="o">::</span><span class="n">validateMxVInput</span><span class="o">&lt;</span><span class="n">SemiRing</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="o">&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Impl</span><span class="o">::</span><span class="n">validateMxVOutput</span><span class="o">&lt;</span><span class="n">Matrix</span><span class="o">&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">A</span><span class="p">.</span><span class="n">parallelForNonZeroElementsInRowOrder</span><span class="p">(</span>
 <span class="w">        </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="n">NetworKit</span><span class="o">::</span><span class="n">index</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">index</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -317,9 +340,8 @@
 
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">SemiRing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArithmeticSemiring</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="o">&gt;</span>
 <span class="kt">void</span><span class="w"> </span><span class="n">MxV</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="o">&amp;</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">Vector</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">accum</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">v</span><span class="p">.</span><span class="n">isTransposed</span><span class="p">());</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">numberOfColumns</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">getDimension</span><span class="p">());</span>
-<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">getZero</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SemiRing</span><span class="o">::</span><span class="n">zero</span><span class="p">());</span>
+<span class="w">    </span><span class="n">Impl</span><span class="o">::</span><span class="n">validateMxVInput</span><span class="o">&lt;</span><span class="n">SemiRing</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="o">&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Impl</span><span class="o">::</span><span class="n">validateMxVOutput</span><span class="o">&lt;</span><span class="n">Matrix</span><span class="o">&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">A</span><span class="p">.</span><span class="n">parallelForNonZeroElementsInRowOrder</span><span class="p">(</span>
 <span class="w">        </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="n">NetworKit</span><span class="o">::</span><span class="n">index</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">NetworKit</span><span class="o">::</span><span class="n">index</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
