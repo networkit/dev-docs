@@ -850,11 +850,13 @@ GraphML format.</p>
 <dt class="sig sig-object py" id="networkit.graphio.LineFileReader">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.graphio.</span></span><span class="sig-name descname"><span class="pre">LineFileReader</span></span><a class="headerlink" href="#networkit.graphio.LineFileReader" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Reads a file and puts each line in a list of strings.</p>
+<p>Reads a file and puts each line in a list of strings. Empty or unreadable files return an empty list.
+A final newline does not add an empty line; blank lines within the file are preserved.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.graphio.LineFileReader.read">
 <span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.graphio.LineFileReader.read" title="Link to this definition">¶</a></dt>
-<dd><p>Reads a file and returns list of strings.</p>
+<dd><p>Reads a file and returns list of strings. Empty or unreadable files return an empty list.
+A final newline does not add an empty line; blank lines within the file are preserved.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – The input path.</p>

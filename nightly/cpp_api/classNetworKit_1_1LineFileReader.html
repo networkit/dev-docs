@@ -158,13 +158,23 @@
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14LineFileReaderE">
 <span class="target" id="classNetworKit_1_1LineFileReader"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LineFileReader</span></span></span><a class="headerlink" href="#_CPPv4N9NetworKit14LineFileReaderE" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Reads a file and puts each line as a string into a vector </p>
+<dd><p>Reads lines from a file. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit14LineFileReader4readENSt6stringE">
 <span class="target" id="classNetworKit_1_1LineFileReader_1a09e3f46832ef9f89a0f7d3fab0101225"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit14LineFileReader4readENSt6stringE" title="Link to this definition">¶</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Reads a file and puts each line as a string into a vector.</p>
+<p>Empty or unreadable files return an empty vector. A final newline does not produce an additional empty line; blank lines within the file are preserved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> – The input path. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The lines read from the file. </p>
+</dd>
+</dl>
+</dd></dl>
 
 </div>
 </dd></dl>
