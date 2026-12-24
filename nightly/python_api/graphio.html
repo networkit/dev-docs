@@ -1011,7 +1011,8 @@ If you want to use v4 right away, you can use nightly builds (see Readme on gith
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.graphio.</span></span><span class="sig-name descname"><span class="pre">PartitionReader</span></span><a class="headerlink" href="#networkit.graphio.PartitionReader" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Reads a partition from a file.
-File format: line i contains subset id of element i.</p>
+File format: line i contains subset id of element i. A subset id of -1 or
+none leaves the element unassigned.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.graphio.PartitionReader.read">
 <span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.graphio.PartitionReader.read" title="Link to this definition">¶</a></dt>
@@ -1025,6 +1026,10 @@ File format: line i contains subset id of element i.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>networkit.Partition</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If the file cannot be read, or if a line does not start with a
+non-negative subset id that fits into 64 bits, or -1.</p>
 </dd>
 </dl>
 </dd></dl>
