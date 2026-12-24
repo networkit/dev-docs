@@ -169,7 +169,6 @@
 <span class="w">    </span><span class="p">}</span>
 
 <span class="k">private</span><span class="o">:</span>
-<span class="w">    </span><span class="n">count</span><span class="w"> </span><span class="n">numberOfEdges</span><span class="p">;</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="n">noneHeight</span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">count</span><span class="o">&gt;::</span><span class="n">max</span><span class="p">()};</span>
 
 <span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Interval</span><span class="w"> </span><span class="p">{</span>
@@ -210,6 +209,7 @@
 
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">applyConstraints</span><span class="p">(</span><span class="n">edgeid</span><span class="w"> </span><span class="n">edgeId</span><span class="p">,</span><span class="w"> </span><span class="n">edgeid</span><span class="w"> </span><span class="n">parentEdgeId</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">removeBackEdges</span><span class="p">(</span><span class="n">edgeid</span><span class="w"> </span><span class="n">edgeId</span><span class="p">,</span><span class="w"> </span><span class="n">NodeT</span><span class="w"> </span><span class="n">parentNode</span><span class="p">);</span>
+<span class="w">    </span><span class="n">count</span><span class="w"> </span><span class="nf">numberOfAdjacentNodePairs</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">buildDfsGraph</span><span class="p">();</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">sortAdjacencyListByNestingDepth</span><span class="p">();</span>
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">conflicting</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Interval</span><span class="w"> </span><span class="o">&amp;</span><span class="n">interval</span><span class="p">,</span><span class="w"> </span><span class="n">edgeid</span><span class="w"> </span><span class="n">edgeId</span><span class="p">);</span>
