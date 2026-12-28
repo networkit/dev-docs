@@ -1183,7 +1183,11 @@ Edges are written only in one direction.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>fileformat</strong> (<a class="reference internal" href="#networkit.graphio.Format" title="networkit.graphio.Format"><em>networkit.graphio.Format</em></a>) – A supported file format.</p></li>
 <li><p><strong>*kargs</strong> (<em>tuple</em><em>(</em><em>)</em>) – Additional input parameter (depending on the file format).</p></li>
-<li><p><strong>**kwargs</strong> (<em>dict</em><em>(</em><em>)</em>) – Additional input parameter (depending on the file format).</p></li>
+<li><p><strong>**kwargs</strong> (<em>dict</em><em>(</em><em>)</em>) – Additional input parameter (depending on the file format). Format.EdgeList, SNAP, KONECT and
+ThrillBinary take the parameters of their readers <code class="code docutils literal notranslate"><span class="pre">EdgeListReader</span></code>, <code class="code docutils literal notranslate"><span class="pre">SNAPGraphReader</span></code>,
+<code class="code docutils literal notranslate"><span class="pre">KONECTGraphReader</span></code> and <code class="code docutils literal notranslate"><span class="pre">ThrillGraphBinaryReader</span></code>. The other edge list formats and LFR take
+those of <code class="code docutils literal notranslate"><span class="pre">EdgeListReader</span></code> after <code class="code docutils literal notranslate"><span class="pre">firstNode</span></code>. A parameter that the reader does not
+have raises a TypeError. The other formats ignore additional parameters with a warning.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1233,7 +1237,10 @@ If None is passed, this function will try to guess the format. May fail and thro
 pass the generic Format.EdgeList accompanied by the defining paramaters as follows:
 <code class="code docutils literal notranslate"><span class="pre">separator,</span> <span class="pre">firstNode,</span> <span class="pre">commentPrefix,</span> <span class="pre">continuous,</span> <span class="pre">directed</span></code>. <code class="code docutils literal notranslate"><span class="pre">commentPrefix,</span>
 <span class="pre">continuous=True</span> <span class="pre">and</span> <span class="pre">directed</span></code> are optional because of their default values.
-<code class="code docutils literal notranslate"><span class="pre">firstNode</span></code> is not needed when <code class="code docutils literal notranslate"><span class="pre">continuous=True</span></code>.</p></li>
+<code class="code docutils literal notranslate"><span class="pre">firstNode</span></code> is not needed when <code class="code docutils literal notranslate"><span class="pre">continuous=False</span></code>.
+If no format is given, a file that is guessed as an edge list or as SNAP is read with Format.EdgeList when
+<code class="code docutils literal notranslate"><span class="pre">separator</span></code> or <code class="code docutils literal notranslate"><span class="pre">firstNode</span></code> is passed.
+See <code class="code docutils literal notranslate"><span class="pre">getReader</span></code> for the parameters of the other formats.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1256,7 +1263,9 @@ a dictionary of name to Graph object.</p>
 pass the generic Format.EdgeList accompanied by the defining paramaters as follows:
 <code class="code docutils literal notranslate"><span class="pre">separator,</span> <span class="pre">firstNode,</span> <span class="pre">commentPrefix,</span> <span class="pre">continuous,</span> <span class="pre">directed</span></code>. <code class="code docutils literal notranslate"><span class="pre">commentPrefix,</span>
 <span class="pre">continuous=True</span> <span class="pre">and</span> <span class="pre">directed</span></code> are optional because of their default values.
-<code class="code docutils literal notranslate"><span class="pre">firstNode</span></code> is not needed when <code class="code docutils literal notranslate"><span class="pre">continuous=True</span></code>.</p></li>
+<code class="code docutils literal notranslate"><span class="pre">firstNode</span></code> is not needed when <code class="code docutils literal notranslate"><span class="pre">continuous=False</span></code>.
+See <code class="code docutils literal notranslate"><span class="pre">getReader</span></code> for the parameters of the other formats, and for the ones that raise a TypeError or
+are ignored with a warning.</p></li>
 </ul>
 </dd>
 </dl>
