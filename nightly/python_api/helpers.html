@@ -100,14 +100,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-27)"
+	        data-docs-version-label="Nightly (2026-12-28)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-27)"
+	        data-docs-nightly-label="Nightly (2026-12-28)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-27)</option>
+	  <option value="nightly" selected>Nightly (2026-12-28)</option>
 	</select>
 </div>
 
@@ -207,8 +207,10 @@
 <span class="sig-prename descclassname"><span class="pre">networkit.helpers.</span></span><span class="sig-name descname"><span class="pre">ranked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.helpers.ranked" title="Link to this definition">¶</a></dt>
 <dd><p>Given a list of numbers, this function computes the rank of each value
 and returns a list of ranks where result[i] is the rank of
-the i-th element in the given sample.
-Currently used in networkit.profiling.stat.</p>
+the i-th element in the given sample. Ranks start at 1, and equal values
+get their average rank. A NaN value gets the rank NaN and does not count
+for the ranks of the other values.
+Currently used in networkit.profiling.profiling.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>sample</strong> (<em>list</em><em>(</em><em>float</em><em>)</em>) – Input list of values.</p>
