@@ -102,14 +102,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2026-12-30)"
+	        data-docs-version-label="Nightly (2026-12-31)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2026-12-30)"
+	        data-docs-nightly-label="Nightly (2026-12-31)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2026-12-30)</option>
+	  <option value="nightly" selected>Nightly (2026-12-31)</option>
 	</select>
 </div>
 
@@ -2314,7 +2314,7 @@ Note: Actual existence of included nodes in the graph is not checked.</p>
 WARNING: closeness centrality of some nodes below the top-k could be equal
 to the k-th closeness, we call them trail. Set the parameter includeTrail
 to true to also include those nodes but consider that the resulting vector
-could be longer than k.</p>
+could be longer than k. Rounding errors can leave out nodes of the trail.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>includeTrail</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether or not to include trail nodes. Default: False</p>
@@ -2332,10 +2332,13 @@ could be longer than k.</p>
 <dt class="sig sig-object py" id="networkit.centrality.TopCloseness.topkScoresList">
 <span class="sig-name descname"><span class="pre">topkScoresList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">includeTrail</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.centrality.TopCloseness.topkScoresList" title="Link to this definition">¶</a></dt>
 <dd><p>Returns: a list with the scores of the k nodes with highest closeness.
+The scores are normalized and defined as for Closeness with ClosenessVariant.GENERALIZED,
+but can differ from it by rounding errors.
 WARNING: closeness centrality of some nodes below the top-k could be equal
 to the k-th closeness, we call them trail. Set the parameter includeTrail
 to true to also include those centrality values but consider that the
-resulting vector could be longer than k.</p>
+resulting vector could be longer than k. Rounding errors can leave out
+values of the trail.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>includeTrail</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether or not to include trail centrality value. Default: False</p>
