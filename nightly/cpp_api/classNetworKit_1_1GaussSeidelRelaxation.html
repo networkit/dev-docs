@@ -184,18 +184,24 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK9NetworKit21GaussSeidelRelaxation5relaxERK6MatrixRK6VectorRK6Vector5count">
 <span class="target" id="classNetworKit_1_1GaussSeidelRelaxation_1a59ba5c3ce9ae2901919f697901036204"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">relax</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GaussSeidelRelaxationE" title="NetworKit::GaussSeidelRelaxation::Matrix"><span class="n"><span class="pre">Matrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">A</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">b</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">initialGuess</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a449ea33fc1a43a759bbbb3dedbd62e1a.html#_CPPv4N9NetworKit5countE" title="NetworKit::count"><span class="n"><span class="pre">count</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">maxIterations</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">numeric_limits</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="typedef_namespaceNetworKit_1a449ea33fc1a43a759bbbb3dedbd62e1a.html#_CPPv4N9NetworKit5countE" title="NetworKit::count"><span class="n"><span class="pre">count</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">max</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit21GaussSeidelRelaxation5relaxERK6MatrixRK6VectorRK6Vector5count" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Utilizes Gauss-Seidel relaxations until the given number of <em>maxIterations</em> is reached or the relative residual is below the tolerance specified in the constructor. The solver starts with <em>initialGuess</em> as intitial guess to the solution. </p>
+<dd><p>Utilizes Gauss-Seidel relaxations until the given number of <em>maxIterations</em> is reached or the relative residual is below the tolerance specified in the constructor. The solver starts with <em>initialGuess</em> as intitial guess to the solution. If <em>b</em> is zero, the absolute residual is compared with the tolerance instead. A row of <em>A</em> that is zero and has a zero entry in <em>b</em> keeps the value of <em>initialGuess</em>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>A</strong> – The matrix. </p></li>
-<li><p><strong>b</strong> – The right-hand-side. </p></li>
-<li><p><strong>initialGuess</strong> – </p></li>
+<li><p><strong>A</strong> – The square matrix. </p></li>
+<li><p><strong>b</strong> – The right-hand-side, a column vector with the dimension of <em>A</em>. </p></li>
+<li><p><strong>initialGuess</strong> – A column vector with the dimension of <em>A</em>. </p></li>
 <li><p><strong>maxIterations</strong> – </p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The (approximate) solution to the system. </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>A</em> is not square, or if <em>b</em> or <em>initialGuess</em> is transposed or does not have the dimension of <em>A</em>. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if a row of <em>A</em> has a zero diagonal entry and a nonzero off-diagonal entry, or if a row of <em>A</em> is zero and the entry of <em>b</em> is not. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The (approximate) solution to the system. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -203,17 +209,20 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK9NetworKit21GaussSeidelRelaxation5relaxERK6MatrixRK6Vector5count">
 <span class="target" id="classNetworKit_1_1GaussSeidelRelaxation_1ae05e307159afdf379f2895953600a232"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">relax</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9NetworKit21GaussSeidelRelaxationE" title="NetworKit::GaussSeidelRelaxation::Matrix"><span class="n"><span class="pre">Matrix</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">A</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classNetworKit_1_1Vector.html#_CPPv4N9NetworKit6VectorE" title="NetworKit::Vector"><span class="n"><span class="pre">Vector</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">b</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a449ea33fc1a43a759bbbb3dedbd62e1a.html#_CPPv4N9NetworKit5countE" title="NetworKit::count"><span class="n"><span class="pre">count</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">maxIterations</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">numeric_limits</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="typedef_namespaceNetworKit_1a449ea33fc1a43a759bbbb3dedbd62e1a.html#_CPPv4N9NetworKit5countE" title="NetworKit::count"><span class="n"><span class="pre">count</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">max</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK9NetworKit21GaussSeidelRelaxation5relaxERK6MatrixRK6Vector5count" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Utilizes Gauss-Seidel relaxations until the given number of <em>maxIterations</em> is reached or the relative residual is below the tolerance specified in the constructor. </p>
+<dd><p>Utilizes Gauss-Seidel relaxations until the given number of <em>maxIterations</em> is reached or the relative residual is below the tolerance specified in the constructor. The solver starts with the zero vector. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>A</strong> – The matrix. </p></li>
-<li><p><strong>b</strong> – The right-hand-side. </p></li>
+<li><p><strong>A</strong> – The square matrix. </p></li>
+<li><p><strong>b</strong> – The right-hand-side, a column vector with the dimension of <em>A</em>. </p></li>
 <li><p><strong>maxIterations</strong> – </p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The (approximate) solution to the system. </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – and std::runtime_error as the overload with an initial guess. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The (approximate) solution to the system. </p>
 </dd>
 </dl>
 </dd></dl>
