@@ -309,7 +309,13 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit12GraphBuilder11setInWeightE4node4node10edgeweight">
 <span class="target" id="classNetworKit_1_1GraphBuilder_1af325f1cd63b293be576db9caeffe76e2"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setInWeight</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="typedef_namespaceNetworKit_1a2e1aa535e7aaeec9130eb3fc0ab32697.html#_CPPv4N9NetworKit4nodeE" title="NetworKit::node"><span class="n"><span class="pre">node</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">u</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a2e1aa535e7aaeec9130eb3fc0ab32697.html#_CPPv4N9NetworKit4nodeE" title="NetworKit::node"><span class="n"><span class="pre">node</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">v</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1aa228345b8a49a2ea1e954a59ee6ede66.html#_CPPv4N9NetworKit10edgeweightE" title="NetworKit::edgeweight"><span class="n"><span class="pre">edgeweight</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">ew</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit12GraphBuilder11setInWeightE4node4node10edgeweight" title="Link to this definition">¶</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Sets the weight of an in-edge; requires a weighted, directed graph builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the builder is unweighted or undirected. </p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit12GraphBuilder14increaseWeightE4node4node10edgeweight">
@@ -334,7 +340,13 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit12GraphBuilder16increaseInWeightE4node4node10edgeweight">
 <span class="target" id="classNetworKit_1_1GraphBuilder_1ae8e767e5b4b77e58c8653b75abcde4be"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">increaseInWeight</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="typedef_namespaceNetworKit_1a2e1aa535e7aaeec9130eb3fc0ab32697.html#_CPPv4N9NetworKit4nodeE" title="NetworKit::node"><span class="n"><span class="pre">node</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">u</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1a2e1aa535e7aaeec9130eb3fc0ab32697.html#_CPPv4N9NetworKit4nodeE" title="NetworKit::node"><span class="n"><span class="pre">node</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">v</span></span>, <a class="reference internal" href="typedef_namespaceNetworKit_1aa228345b8a49a2ea1e954a59ee6ede66.html#_CPPv4N9NetworKit10edgeweightE" title="NetworKit::edgeweight"><span class="n"><span class="pre">edgeweight</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">ew</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9NetworKit12GraphBuilder16increaseInWeightE4node4node10edgeweight" title="Link to this definition">¶</a><br /></dt>
-<dd></dd></dl>
+<dd><p>Increases the weight of an in-edge; requires a weighted, directed graph builder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the builder is unweighted or undirected. </p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit12GraphBuilder13completeGraphEv">

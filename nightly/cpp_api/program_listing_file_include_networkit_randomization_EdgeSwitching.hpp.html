@@ -145,6 +145,7 @@
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;random&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/Globals.hpp&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;networkit/base/Algorithm.hpp&gt;</span>
@@ -174,6 +175,7 @@
 <span class="w">    </span><span class="n">Graph</span><span class="w"> </span><span class="o">&amp;</span><span class="n">graph</span><span class="p">;</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">discrete_distribution</span><span class="o">&lt;</span><span class="n">node</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="n">degreeDistribution</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">node</span><span class="o">&gt;</span><span class="w"> </span><span class="n">liveNodeIds</span><span class="p">;</span>
 
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">numberOfSwitchesPerEdge</span><span class="p">;</span>
 <span class="w">    </span><span class="n">count</span><span class="w"> </span><span class="n">numberOfSwapsPerformed</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
