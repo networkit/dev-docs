@@ -2,9 +2,9 @@
   "base_path": "/dev-docs",
   "channels": {
     "nightly": {
-      "date": "2026-12-31",
-      "label": "Nightly (2026-12-31)",
-      "updated_at": "2026-12-31T18:25:59+00:00",
+      "date": "2027-01-01",
+      "label": "Nightly (2027-01-01)",
+      "updated_at": "2027-01-01T00:25:02+00:00",
       "url": "/dev-docs/nightly/"
     },
     "stable": {
@@ -14,5 +14,5 @@
     }
   },
   "default_channel": "stable",
-  "generated_at": "2026-12-31T18:25:59+00:00"
+  "generated_at": "2027-01-01T00:25:02+00:00"
 }
