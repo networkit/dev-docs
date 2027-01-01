@@ -1547,6 +1547,9 @@ is guaranteed to return a <span class="math notranslate nohighlight">\((1 - 1/e)
 <li><p><strong>countGroupNodes</strong> (<em>bool</em><em>, </em><em>optional</em>) – If nodes inside the group should be counted in the centrality score. Default: True</p></li>
 </ul>
 </dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If k is 0 or larger than the number of nodes.</p>
+</dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.centrality.GroupDegree.getScore">
