@@ -378,6 +378,10 @@ size of the union of found and ground truth community.</p>
 <li><p><strong>ignoreSeeds</strong> (<em>bool</em>) – If the seed values shall be ignored, i.e. if any ground truth community is a match</p></li>
 </ul>
 </dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If groundTruth has fewer elements than G.upperNodeIdBound(), or, from run(), if a seed
+in found is not below G.upperNodeIdBound().</p>
+</dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.scd.SCDGroundTruthComparison.getAverageF1">

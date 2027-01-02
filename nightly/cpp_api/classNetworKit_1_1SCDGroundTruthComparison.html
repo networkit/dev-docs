@@ -190,13 +190,21 @@
 <li><p><strong>ignoreSeeds</strong> – If the seeds shall be ignored, i.e. any ground truth community is a match </p></li>
 </ul>
 </dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <em>groundTruth</em> has fewer elements than g.upperNodeIdBound(). </p>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N9NetworKit24SCDGroundTruthComparison3runEv">
 <span class="target" id="classNetworKit_1_1SCDGroundTruthComparison_1a64776a8accb3780c214aca78be5a11ca"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N9NetworKit24SCDGroundTruthComparison3runEv" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Calculate all measures. </p>
+<dd><p>Calculate all measures.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if a seed in <em>found</em> is not below g.upperNodeIdBound(). </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
