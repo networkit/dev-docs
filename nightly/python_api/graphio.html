@@ -100,14 +100,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2027-01-01)"
+	        data-docs-version-label="Nightly (2027-01-02)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2027-01-01)"
+	        data-docs-nightly-label="Nightly (2027-01-02)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2027-01-01)</option>
+	  <option value="nightly" selected>Nightly (2027-01-02)</option>
 	</select>
 </div>
 
@@ -594,15 +594,16 @@ if the same element also contains spells)</p>
 <p>This class provides a function to write a NetworKit graph to a file in the GEXF format.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.graphio.GEXFWriter.write">
-<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evenStream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.graphio.GEXFWriter.write" title="Link to this definition">¶</a></dt>
-<dd><p>Writes a graph to the specified file fname.</p>
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">graph</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eventStream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.graphio.GEXFWriter.write" title="Link to this definition">¶</a></dt>
+<dd><p>Writes a graph to the specified file fname, preserving node IDs by default.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>graph</strong> (<em>networkit.Graph</em>) – The input graph.</p></li>
 <li><p><strong>fname</strong> (<em>str</em>) – The desired file path and name to be written to.</p></li>
 <li><p><strong>eventStream</strong> (<em>list</em><em>(</em><a class="reference internal" href="dynamics.html#networkit.dynamics.GraphEvent" title="networkit.dynamics.GraphEvent"><em>networkit.dynamics.GraphEvent</em></a><em>)</em>) – Stream of events, each represented by networkit.dynamics.GraphEvent. Default: list()</p></li>
-<li><p><strong>mapping</strong> (<em>list</em><em>(</em><em>int</em><em>)</em>) – Random node mapping. Default: list()</p></li>
+<li><p><strong>mapping</strong> (<em>list</em><em>(</em><em>int</em><em>)</em>) – Optional GEXF IDs in graph.iterNodes() order, followed by nodes first
+added or restored in eventStream order. Supply one ID per distinct node.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1096,6 +1097,7 @@ File format: line i contains subset id of element i.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">networkit.graphio.</span></span><span class="sig-name descname"><span class="pre">SNAPGraphWriter</span></span><a class="headerlink" href="#networkit.graphio.SNAPGraphWriter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#networkit.graphio.GraphWriter" title="networkit.graphio.GraphWriter"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphWriter</span></code></a></p>
 <p>Writes graphs in a format suitable for the Georgia Tech SNAP software: <a class="reference external" href="http://snap-graph.sourceforge.net/">http://snap-graph.sourceforge.net/</a></p>
+<p>Node ids are compacted to 0..numberOfNodes()-1.</p>
 </dd></dl>
 
 <dl class="py class">

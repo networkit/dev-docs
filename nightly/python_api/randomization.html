@@ -100,14 +100,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2027-01-01)"
+	        data-docs-version-label="Nightly (2027-01-02)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2027-01-01)"
+	        data-docs-nightly-label="Nightly (2027-01-02)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2027-01-01)</option>
+	  <option value="nightly" selected>Nightly (2027-01-02)</option>
 	</select>
 </div>
 
@@ -410,7 +410,16 @@ necessary in order to obtain an unbiased sampling. Default: True</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.randomization.EdgeSwitching.setNumberOfSwitchesPerEdge">
 <span class="sig-name descname"><span class="pre">setNumberOfSwitchesPerEdge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numberOfSwitchesPerEdge</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.randomization.EdgeSwitching.setNumberOfSwitchesPerEdge" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Sets the average number of switches per edge.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numberOfSwitchesPerEdge</strong> (<em>float</em>) – Average number of switches per edge.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If numberOfSwitchesPerEdge is negative.</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -489,7 +498,16 @@ Has to be non-negative. Default: 10</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="networkit.randomization.EdgeSwitchingInPlace.setNumberOfSwitchesPerEdge">
 <span class="sig-name descname"><span class="pre">setNumberOfSwitchesPerEdge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numberOfSwitchesPerEdge</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#networkit.randomization.EdgeSwitchingInPlace.setNumberOfSwitchesPerEdge" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Sets the average number of switches per edge.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numberOfSwitchesPerEdge</strong> (<em>float</em>) – Average number of switches per edge.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If numberOfSwitchesPerEdge is negative.</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 

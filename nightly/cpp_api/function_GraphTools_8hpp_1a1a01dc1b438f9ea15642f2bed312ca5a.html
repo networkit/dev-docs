@@ -100,14 +100,14 @@
 	<select id="docs-version-select"
 	        class="docs-version-select form-control"
 	        data-docs-channel="nightly"
-	        data-docs-version-label="Nightly (2027-01-01)"
+	        data-docs-version-label="Nightly (2027-01-02)"
 	        data-docs-stable-label="Stable (11.3)"
-	        data-docs-nightly-label="Nightly (2027-01-01)"
+	        data-docs-nightly-label="Nightly (2027-01-02)"
 	        data-docs-stable-url="/dev-docs/"
 	        data-docs-nightly-url="/dev-docs/nightly/"
 	        data-docs-versions-url="/dev-docs/versions.json">
 	  <option value="stable">Stable (11.3)</option>
-	  <option value="nightly" selected>Nightly (2027-01-01)</option>
+	  <option value="nightly" selected>Nightly (2027-01-02)</option>
 	</select>
 </div>
 
@@ -166,8 +166,11 @@
 <li><p><strong>G</strong> – The original graph with the deleted nodes (currently only needed for the upper node id bound) </p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A vector of nodes id where the index is the node id of the compacted graph and the value is the node id of the noncontinuous graph. </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if nodeIdMap does not contain exactly one entry per node or maps a node outside [0, numberOfNodes()). </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A vector of nodes id where the index is the node id of the compacted graph and the value is the node id of the noncontinuous graph. </p>
 </dd>
 </dl>
 </dd></dl>
